@@ -1,0 +1,55 @@
+name: Compilar IPA (iOS)
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Montar a página do app a partir de web/
+        run: python3 web/build.py
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Gerar projeto Xcode
+        run: xcodegen generate
+
+      - name: Compilar app iOS (sem assinatura)
+        run: |
+          xcodebuild -project Escala.xcodeproj \
+            -scheme Escala \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Empacotar em escala.ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/Escala.app Payload/
+          zip -r escala.ipa Payload
+
+      - name: Guardar o IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: escala-ipa
+          path: escala.ipa
+
+      - name: Publicar em Releases (somente em tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: escala.ipa
