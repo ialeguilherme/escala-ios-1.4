@@ -1,0 +1,1944 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b6f72"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><title>Escala</title>
+<meta name="claude:search" content="Agenda de plantões com vários locais de trabalho: calendário do mês colorido por local, trocas e repasses entre colegas, valores a receber, dias bloqueados e lembretes. Tem barra lateral no computador e barra inferior no celular, com tema claro e escuro e um céu azul de dia ou noite marcando o turno.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: barra lateral no computador, barra inferior no celular; o céu (dia/noite) marca o turno. */
+:root{
+  --bg:#edf3f4; --surface:#ffffff; --surface-2:#f4f8f9; --line:#d8e4e7;
+  --ink:#102c36; --muted:#546e78; --accent:#0b6f72; --accent-ink:#ffffff; --accent-soft:#dcefee;
+  --sun:#f5b545; --sun-ink:#3a2500;
+  --good:#1b7a4d; --good-soft:#dff2e8; --warn:#8f5a00; --warn-soft:#fcefd5; --bad:#b4332f; --bad-soft:#fbe3e1;
+  --side:#0e2f3a; --side-ink:#e5f1f3; --side-muted:#9dbbc3;
+  --c0:#0b7a78; --c1:#3d58c4; --c2:#a35f00; --c3:#bd3562; --c4:#7547bd; --c5:#2c7a30; --c6:#0a6fa8; --c7:#5a6870; --on-c:#ffffff;
+  --shadow:0 1px 2px rgba(16,44,54,.06),0 8px 24px -16px rgba(16,44,54,.28);
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08161b; --surface:#102329; --surface-2:#0c1d23; --line:#213c45;
+  --ink:#e3f0f2; --muted:#93adb6; --accent:#47c4bd; --accent-ink:#04211f; --accent-soft:#143b3d;
+  --sun:#f5b545; --sun-ink:#2e1d00;
+  --good:#6cd3a1; --good-soft:#123627; --warn:#f1bd62; --warn-soft:#3a2c10; --bad:#ff948c; --bad-soft:#42201f;
+  --side:#0b1f26; --side-ink:#e5f1f3; --side-muted:#8eabb4;
+  --c0:#4cc9c3; --c1:#94a6ff; --c2:#efb054; --c3:#f386a6; --c4:#bc9bf3; --c5:#80cd82; --c6:#63c0ee; --c7:#aab9c0; --on-c:#071519;
+  --shadow:none; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#08161b; --surface:#102329; --surface-2:#0c1d23; --line:#213c45;
+  --ink:#e3f0f2; --muted:#93adb6; --accent:#47c4bd; --accent-ink:#04211f; --accent-soft:#143b3d;
+  --sun:#f5b545; --sun-ink:#2e1d00;
+  --good:#6cd3a1; --good-soft:#123627; --warn:#f1bd62; --warn-soft:#3a2c10; --bad:#ff948c; --bad-soft:#42201f;
+  --side:#0b1f26; --side-ink:#e5f1f3; --side-muted:#8eabb4;
+  --c0:#4cc9c3; --c1:#94a6ff; --c2:#efb054; --c3:#f386a6; --c4:#bc9bf3; --c5:#80cd82; --c6:#63c0ee; --c7:#aab9c0; --on-c:#071519;
+  --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:1.75rem;font-weight:700}
+h2{font-size:1.15rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#view:focus{outline:none}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.app{display:flex;min-height:100%}
+.side{display:none}
+.main{flex:1;min-width:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:4px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px 10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:700 1.1rem var(--display)}
+.brand-mark{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#f5b545 0 50%,#34498c 50% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.sync{font-size:.75rem;color:var(--muted)}
+.top .sync{padding-left:36px;line-height:1.2}
+.btn-side{background:transparent;color:var(--side-ink);border-color:rgba(255,255,255,.25);margin-top:-12px}
+
+@media (min-width:900px){
+  .side{display:flex;flex-direction:column;gap:22px;width:232px;flex:none;background:var(--side);color:var(--side-ink);padding:24px 16px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;align-self:flex-start;overflow:auto}
+  .side nav{display:flex;flex-direction:column;gap:4px}
+  .side nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--side-muted);text-decoration:none;font-weight:600}
+  .side nav a:hover{color:var(--side-ink);background:rgba(255,255,255,.06)}
+  .side nav a[aria-current="page"]{color:var(--side-ink);background:rgba(255,255,255,.12)}
+  .side nav a .count{margin-left:auto}
+  .side .sync{margin-top:auto;color:var(--side-muted);text-align:left}
+  .top,.tabbar,.fab{display:none!important}
+  .wrap{padding-block:30px 60px;padding-left:32px;padding-right:32px}
+}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px));padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:600;min-width:0}
+.tabbar a svg{width:44px;height:26px;padding:3px 0;border-radius:99px}
+.tabbar a[aria-current="page"]{color:var(--ink)}
+.tabbar a[aria-current="page"] svg{background:var(--accent-soft);color:var(--accent)}
+.tabbar .count{position:absolute;top:2px;left:calc(50% + 8px)}
+.count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-size:.68rem;font-weight:700}
+.fab{position:fixed;z-index:21;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:18px;border:0;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.fab svg{width:28px;height:28px;stroke-width:2.4}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-sun{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+.btn-danger{color:var(--bad)}
+.btn-danger.solid{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.btn-sm{min-height:34px;padding:5px 11px;font-size:.84rem;border-radius:8px}
+.btn-block{width:100%}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--accent)}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:.84rem}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.head p{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.panel>.row:first-child{margin-bottom:10px}
+.section{margin-top:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cols{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1080px){.cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.cols.even{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--warn-soft);color:var(--ink);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:.9rem}
+
+/* Céu: cartão do próximo plantão e régua de 24 h */
+.sky{border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.sky-day{background:linear-gradient(150deg,#a8e0f8 0%,#7cc4f0 52%,#4f9be2 100%);color:#0b2540;--tick:#0b2540}
+.sky-night{background:linear-gradient(150deg,#101a3a 0%,#27366c 62%,#5b4b84 100%);color:#f1f3ff;--tick:#f1f3ff}
+.sky-free{background:linear-gradient(150deg,#cfeae6,#e8f3ee);color:#17303a;--tick:#17303a}
+.sky .when{font-weight:600;font-size:.9rem}
+.sky h2{font-size:clamp(1.7rem,6vw,2.5rem)}
+.sky-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sky-top svg{width:44px;height:44px;stroke-width:1.5}
+#painel-dia{scroll-margin-bottom:150px}
+.sky .tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.78);color:#17303a;border-radius:99px;padding:4px 12px;font-weight:600;font-size:.85rem;max-width:100%}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stats>div{background:var(--surface);padding:13px 15px;min-width:0}
+.stats b{display:block;font:700 1.35rem var(--display);overflow-wrap:anywhere}
+.stats span{font-size:.8rem;color:var(--muted)}
+@media (min-width:700px){.stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.week button{display:flex;flex-direction:column;align-items:stretch;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 3px;min-height:96px;min-width:0;text-align:center}
+.week button.today{border-color:var(--accent);border-width:2px}
+.week small{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
+.week b{font:700 1.05rem var(--display)}
+
+.chip{display:block;border-radius:6px;padding:2px 5px;background:var(--c);color:var(--on-c);font-size:.7rem;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:clip;border:1.5px solid var(--c)}
+.chip.ced{background:transparent;color:var(--muted);border-style:dashed;text-decoration:line-through}
+.chip .where{display:none;font-weight:500}
+@media (min-width:700px){.chip .where{display:inline}.chip{text-align:left;text-overflow:ellipsis}}
+.v0{--c:var(--c0)}.v1{--c:var(--c1)}.v2{--c:var(--c2)}.v3{--c:var(--c3)}.v4{--c:var(--c4)}.v5{--c:var(--c5)}.v6{--c:var(--c6)}.v7{--c:var(--c7)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+
+.cal-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-bar h2{text-transform:capitalize;text-align:center;flex:1}
+.filters{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:4px}
+.pill-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.84rem}
+.pill-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--line);gap:1px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cal .dow{background:var(--surface-2);text-align:center;font-size:.7rem;font-weight:700;color:var(--muted);padding:7px 0;text-transform:uppercase;letter-spacing:.05em}
+.cal button{display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:flex-start;background:var(--surface);border:0;padding:4px 3px;min-height:74px;min-width:0;text-align:center}
+.cal button.out{background:var(--surface-2)}
+.cal button.out>*{opacity:.45}
+.cal button.sel{box-shadow:inset 0 0 0 2.5px var(--accent);background:var(--accent-soft)}
+.cal button:focus-visible{outline-offset:-3px}
+.cal .num{align-self:center;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-weight:600;font-size:.84rem}
+.cal .today .num{background:var(--accent);color:var(--accent-ink)}
+@media (min-width:700px){.cal button{min-height:104px;padding:5px}.cal .num{align-self:flex-start}}
+
+.list{display:flex;flex-direction:column;min-width:0}
+.item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);min-width:0}
+.item:first-child{border-top:0;padding-top:2px}
+.item:last-child{padding-bottom:2px}
+.item .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.item .val{text-align:right;white-space:nowrap;font-weight:700}
+.item .row{margin-top:8px}
+.code{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--c,var(--accent));color:var(--on-c);font:700 .9rem var(--display);flex:none}
+.code.ced{background:transparent;border:2px dashed var(--c,var(--muted));color:var(--muted)}
+.status{display:inline-flex;align-items:center;border-radius:99px;padding:1px 9px;font-size:.74rem;font-weight:700;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.status.good{background:var(--good-soft);color:var(--good);border-color:transparent}
+.status.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.status.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.empty{text-align:center;color:var(--muted);padding:26px 14px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.empty b{color:var(--ink);font:700 1.05rem var(--display)}
+.alert{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:10px 12px;font-size:.88rem;background:var(--warn-soft)}
+.alert.bad{background:var(--bad-soft);color:var(--ink)}
+.alert svg{margin-top:1px}
+
+.total{background:var(--side);color:var(--side-ink);border-radius:22px;padding:22px 20px;display:grid;gap:16px}
+@media (min-width:760px){.total{grid-template-columns:1.3fr 1fr;align-items:center}}
+.total .big{font:700 clamp(2.1rem,9vw,3.2rem)/1.05 var(--display);overflow-wrap:anywhere}
+.total dl{margin:0;display:flex;flex-direction:column}
+.total dl>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(255,255,255,.14)}
+.total dt{color:var(--side-muted)} .total dd{margin:0;font-weight:700;text-align:right}
+.avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;flex:none}
+.person{display:flex;flex-direction:column;gap:10px}
+.person-head{display:flex;gap:12px;align-items:center}
+.person-head .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.person-head .val{text-align:right;font:700 1.2rem var(--display)}
+.person-head .val small{display:block;font:600 .72rem var(--body);color:var(--muted)}
+
+.vgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.vcard header{background:var(--c);color:var(--on-c);padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.vcard header h3{font-size:1.1rem;overflow-wrap:anywhere}
+.vcard .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+.kv span:first-child{color:var(--muted)} .kv span:last-child{text-align:right;font-weight:600}
+.values{display:flex;flex-wrap:wrap;gap:6px}
+.values .status{color:var(--ink)}
+@media (max-width:420px){.acerto>.avatar{display:none}}
+.acerto .btn-ghost{padding-inline:6px}
+.vcard .body .row{margin-top:auto;padding-top:6px}
+
+/* Folha de formulário */
+dialog{border:0;padding:0;background:var(--surface);color:var(--ink);width:100%;max-width:100%;max-height:92%;margin:auto 0 0;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(4,18,24,.55)}
+@media (min-width:700px){dialog{margin:auto;width:540px;border-radius:20px;max-height:88%}}
+dialog form{display:flex;flex-direction:column;min-height:0;flex:1}
+#alerta{margin:auto;width:calc(100% - 32px);max-width:400px;max-height:none;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.alerta-corpo{padding:22px 20px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.alerta-corpo svg.i{width:40px;height:40px;color:var(--bad)}
+.alerta-corpo p{overflow-wrap:anywhere}
+.alerta-corpo .btn{margin-top:6px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+#sheet-title:focus{outline:none}
+.sheet-body{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:15px;overscroll-behavior:contain}
+.sheet-body>*{flex:none}
+.sheet-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.sheet-foot .btn-primary{flex:1;max-width:260px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label,.legend{font-weight:600;font-size:.86rem;padding:0}
+.field input,.field select,.field textarea{width:100%;min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;font-size:16px}
+.field textarea{min-height:70px;resize:vertical}
+.hint{font-size:.8rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:7px}
+fieldset.box{border:1px solid var(--line);border-radius:14px;padding:12px;gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg label{position:relative;display:flex}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label>span{display:flex;align-items:center;gap:7px;padding:8px 13px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-weight:600;font-size:.88rem;cursor:pointer}
+.seg input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg input:checked+span .dot{box-shadow:0 0 0 2px var(--surface)}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.swatches label>span{width:42px;height:40px;justify-content:center;padding:0}
+.swatches .dot{width:20px;height:20px}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.9rem}
+.check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:10px;padding:9px 12px;font-weight:600;font-size:.88rem}
+.mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mini button{aspect-ratio:1/.86;border:1px solid var(--line);background:var(--surface-2);border-radius:9px;padding:0;font-weight:600;font-size:.86rem;position:relative;min-width:0}
+.mini button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mini button.has::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.mini span{text-align:center;font-size:.68rem;color:var(--muted);font-weight:700}
+.escala{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.escala .dsem{text-align:center;font-size:.68rem;color:var(--muted);font-weight:700}
+.escala button{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;min-height:58px;padding:3px 2px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);text-align:center}
+.escala button b{font-size:.84rem;font-weight:600}
+.escala button.hoje b{color:var(--accent);text-decoration:underline}
+.escala button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.escala .chip{padding:0 2px;text-align:center}
+.escala .chip.ja{background:transparent;color:var(--muted)}
+details.box{border:1px solid var(--line);border-radius:14px;padding:12px}
+details.box summary{cursor:pointer;font-weight:600;font-size:.9rem}
+details.box>div{margin-top:12px}
+.troca-linha{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface-2)}
+.troca-linha .three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.troca-linha .three>:first-child{grid-column:1/-1}
+.checks{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:2px;padding:2px;border:1px solid var(--line);border-radius:12px}
+.checks .check{padding:9px 10px;border-radius:8px;min-height:44px}
+.checks .check:hover{background:var(--accent-soft)}
+.menu{display:flex;flex-direction:column;gap:8px}
+.menu button{display:flex;gap:14px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+.menu button:hover{border-color:var(--accent)}
+.menu b{display:block}
+.menu .avatar{border-radius:12px}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(146px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-weight:600;font-size:.88rem;max-width:calc(100% - 32px);width:max-content;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media (min-width:900px){#toast{bottom:28px}}
+.skeleton{height:150px;border-radius:20px;background:var(--surface);border:1px solid var(--line);animation:pulse 1.4s ease-in-out infinite;margin-bottom:14px}
+@keyframes pulse{50%{opacity:.5}}
+@media (max-width:420px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Dias bloqueados */
+.cal button.blk:not(.sel){background:repeating-linear-gradient(135deg,var(--surface-2) 0 7px,var(--line) 7px 14px)}
+.chip.bloq{--c:var(--muted);background:var(--surface);color:var(--muted);border-style:solid;font-weight:600}
+.alert .grow{flex:1;min-width:0}
+ul.lista-plantoes{margin:0 0 6px;padding-left:20px}ul.lista-plantoes li{margin:2px 0}
+.item .status{white-space:normal;max-width:100%;border-radius:12px;padding:3px 10px;line-height:1.35;text-align:left}
+
+</style>
+</head><body><div class="app">
+  <aside class="side">
+    <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span><span>Escala</span></a>
+    <nav id="sidenav" aria-label="Principal"></nav>
+    <button class="btn btn-sun btn-block" data-act="novo">Adicionar</button>
+    <button class="btn btn-block btn-side fixo" data-act="backup">Backup</button>
+    <p class="sync" data-sync></p>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span><span>Escala</span></a>
+      <p class="sync" data-sync></p></div>
+      <button class="btn btn-sm fixo" data-act="backup">Backup</button>
+    </header>
+    <div class="wrap">
+      <div id="banner"></div>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Principal"></nav>
+<button class="fab" data-act="novo" aria-label="Adicionar"></button>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<dialog id="alerta" role="alertdialog" aria-labelledby="alerta-t" aria-describedby="alerta-m"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* ===== Utilidades ===== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const pad = n => String(n).padStart(2, '0');
+const brl = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+const money = n => brl.format(n || 0);
+const cents = n => Math.round((Number(n) || 0) * 100) / 100;
+const sum = (arr, f) => cents(arr.reduce((t, x) => t + f(x), 0));
+function parseMoney(s) {
+  s = String(s ?? '').replace(/[R$\s]/g, '');
+  if (!s) return 0;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  const n = Number(s);
+  return Number.isFinite(n) && n >= 0 ? cents(n) : NaN;
+}
+const moneyInput = n => n ? cents(n).toFixed(2).replace('.', ',') : '';
+
+const DOW = ['dom','seg','ter','qua','qui','sex','sáb'];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = toDate(s); d.setDate(d.getDate() + n); return iso(d); };
+const diffDays = (a, b) => Math.round((toDate(b) - toDate(a)) / 864e5);
+const monthOf = s => s.slice(0, 7);
+const addMonths = (m, n) => { const [y, mm] = m.split('-').map(Number); const d = new Date(y, mm - 1 + n, 1, 12); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
+const daysIn = m => { const [y, mm] = m.split('-').map(Number); return new Date(y, mm, 0).getDate(); };
+const fmtDM = s => `${s.slice(8)}/${s.slice(5, 7)}`;
+const fmtDow = s => `${DOW[toDate(s).getDay()]}, ${fmtDM(s)}`;
+const fmtLong = s => { const d = toDate(s); return `${['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`; };
+const monthName = m => `${MESES[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`;
+const monthShort = m => `${MESES[Number(m.slice(5)) - 1].slice(0, 3)}/${m.slice(2, 4)}`;
+const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && iso(toDate(s)) === s;
+const isTime = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const mins = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+const hhmm = m => { m = ((m % 1440) + 1440) % 1440; return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
+
+/* ===== Turnos ===== */
+const TURNOS = {
+  M:  {nome:'Manhã', cod:'M',  desloc:0,   dur:360},
+  T:  {nome:'Tarde', cod:'T',  desloc:360, dur:360},
+  SD: {nome:'Diurno 12h', cod:'SD', desloc:0, dur:720},
+  SN: {nome:'Noturno 12h', cod:'SN', desloc:720, dur:720},
+  P24:{nome:'24 horas', cod:'24h', desloc:0, dur:1440},
+  OU: {nome:'Outro horário', cod:'', desloc:60, dur:240}
+};
+function turnoHoras(turno, v) {
+  const base = mins(v?.inicio || '07:00'), t = TURNOS[turno];
+  return {ini: hhmm(base + t.desloc), fim: hhmm(base + t.desloc + t.dur)};
+}
+function duracao(p) { let d = mins(p.fim) - mins(p.ini); if (d <= 0) d += 1440; return d / 60; }
+const codOf = p => TURNOS[p.turno].cod || `${+duracao(p).toFixed(1)}h`;
+const startOf = p => toDate(p.data).setHours(0, mins(p.ini), 0, 0);
+const endOf = p => startOf(p) + duracao(p) * 36e5;
+const isNight = p => p.turno === 'SN' || mins(p.ini) >= 17 * 60 || mins(p.ini) < 4 * 60;
+const fmtH = h => `${(+h.toFixed(1)).toLocaleString('pt-BR')}h`;
+
+/* ===== Estado ===== */
+const emptyState = () => ({vinculos: [], pessoas: [], plantoes: [], acertos: [], recebidos: {}, bloqueios: [], lembretes: {on: false, regras: []}});
+let S = emptyState();
+
+/* Valida tudo que vem do armazenamento ou de um backup. */
+function normalize(raw) {
+  const str = (x, n = 120) => typeof x === 'string' ? x.slice(0, n) : '';
+  const id = x => typeof x === 'string' && /^[a-z0-9_-]{1,40}$/i.test(x) ? x : '';
+  const num = x => Number.isFinite(+x) ? cents(x) : 0;
+  const arr = x => Array.isArray(x) ? x.filter(i => i && typeof i === 'object') : [];
+  /* aceita o formato antigo (um plantão) e o novo (vários) */
+  const lista = (x, antigo) => [...new Set([...(Array.isArray(x) ? x : []), antigo].map(id).filter(Boolean))];
+  const pags = x => arr(x).filter(p => isDate(p.data)).map(p => ({data: p.data, valor: num(p.valor), ...(p.comp ? {comp: true} : {})}));
+  const out = emptyState();
+  out.vinculos = arr(raw.vinculos).filter(v => id(v.id)).map(v => ({
+    id: v.id, nome: str(v.nome) || 'Sem nome', sigla: str(v.sigla, 8), cor: Math.min(7, Math.max(0, v.cor | 0)),
+    tipo: str(v.tipo, 30), forma: v.forma === 'mensal' ? 'mensal' : 'plantao', salario: num(v.salario),
+    valores: Object.fromEntries(Object.keys(TURNOS).map(k => [k, num(v.valores?.[k])])),
+    diaPg: Math.min(31, Math.max(1, (v.diaPg | 0) || 5)), defasagem: Math.min(3, Math.max(0, v.defasagem | 0)),
+    inicio: isTime(v.inicio) ? v.inicio : '07:00', desde: /^\d{4}-\d{2}$/.test(v.desde) ? v.desde : monthOf(today())
+  }));
+  out.pessoas = arr(raw.pessoas).filter(p => id(p.id)).map(p => ({id: p.id, nome: str(p.nome) || 'Sem nome', tel: str(p.tel, 30)}));
+  out.plantoes = arr(raw.plantoes).filter(p => id(p.id) && isDate(p.data)).map(p => ({
+    id: p.id, v: id(p.v), data: p.data, turno: TURNOS[p.turno] ? p.turno : 'OU',
+    ini: isTime(p.ini) ? p.ini : '07:00', fim: isTime(p.fim) ? p.fim : '19:00',
+    valor: num(p.valor), extra: !!p.extra, obs: str(p.obs, 300), origem: id(p.origem)
+  }));
+  out.acertos = arr(raw.acertos).filter(a => id(a.id) && (a.tipo === 'repasse' || a.tipo === 'troca')).map(a => {
+    const base = {id: a.id, tipo: a.tipo, pessoa: id(a.pessoa), pags: pags(a.pags), venc: isDate(a.venc) ? a.venc : '', obs: str(a.obs, 300), criado: isDate(a.criado) ? a.criado : today()};
+    return a.tipo === 'repasse'
+      ? {...base, dir: a.dir === 'peguei' ? 'peguei' : 'passei', plantao: id(a.plantao), valor: num(a.valor), pagador: a.pagador === 'direto' ? 'direto' : 'entre'}
+      : {...base, meus: lista(a.meus, a.meu), facos: lista(a.facos, a.faco), dif: num(a.dif), baixa: !!a.baixa};
+  });
+  out.bloqueios = arr(raw.bloqueios).filter(b => id(b.id) && isDate(b.ini) && isDate(b.fim) && b.fim >= b.ini)
+    .map(b => ({id: b.id, ini: b.ini, fim: b.fim, titulo: str(b.titulo, 60) || 'Bloqueado'}));
+  const L = raw.lembretes && typeof raw.lembretes === 'object' ? raw.lembretes : {};
+  out.lembretes = {on: !!L.on, regras: arr(L.regras).filter(r => id(r.id)).slice(0, 12).map(r => ({
+    id: r.id, tipo: r.tipo === 'vespera' ? 'vespera' : 'antes', min: Math.min(20160, Math.max(1, (r.min | 0) || 60)),
+    hora: isTime(r.hora) ? r.hora : '20:00', v: id(r.v), titulo: str(r.titulo, 80), msg: str(r.msg, 200)}))};
+  for (const [k, r] of Object.entries(raw.recebidos || {}))
+    if (/^[a-z0-9_-]{1,40}\|\d{4}-\d{2}$/i.test(k) && r && isDate(r.data)) out.recebidos[k] = {data: r.data, valor: num(r.valor)};
+  return out;
+}
+
+/* ===== Consultas ===== */
+const vinc = id => S.vinculos.find(v => v.id === id);
+const AVULSO = {id:'avulso', nome:'Avulso', sigla:'Avulso', cor:7, forma:'plantao', valores:{}, inicio:'07:00', diaPg:0, defasagem:0};
+const vOf = p => vinc(p.v) || AVULSO;
+const sigla = v => v.sigla || v.nome.slice(0, 6);
+const plantao = id => S.plantoes.find(p => p.id === id);
+const pessoa = id => S.pessoas.find(p => p.id === id) || {id:'', nome:'Colega', tel:''};
+const byTime = (a, b) => startOf(a) - startOf(b);
+
+let IX = {};
+function reindex() {
+  IX = {};
+  const at = id => IX[id] || (IX[id] = {});
+  for (const a of S.acertos) {
+    if (a.tipo === 'repasse') { if (a.plantao) at(a.plantao)[a.dir === 'passei' ? 'ced' : 'ass'] = a; }
+    else { a.meus.forEach(i => at(i).ced = a); a.facos.forEach(i => at(i).ass = a); }
+  }
+}
+/* Passado adiante: não conta nas horas. */
+const cedido = p => !!IX[p.id]?.ced;
+/* Dinheiro entre colegas gerado por um repasse ou troca. */
+function divida(a) {
+  let total = 0, lado = '';
+  if (a.tipo === 'repasse' && a.pagador === 'entre') { total = a.valor; lado = a.dir === 'peguei' ? 'receber' : 'pagar'; }
+  if (a.tipo === 'troca' && a.dif) { total = Math.abs(a.dif); lado = a.dif > 0 ? 'receber' : 'pagar'; }
+  const pago = sum(a.pags, p => p.valor);
+  return {total, lado, pago, aberto: Math.max(0, cents(total - pago))};
+}
+function plantaoDevido(a) {
+  if (a.tipo !== 'troca' || a.baixa) return '';
+  if (a.meus.length && !a.facos.length) return 'devo';
+  if (a.facos.length && !a.meus.length) return 'medeve';
+  return '';
+}
+const aberto = a => divida(a).aberto > 0 || !!plantaoDevido(a);
+const idsDoAcerto = a => a.tipo === 'repasse' ? [a.plantao] : [...a.meus, ...a.facos];
+const plantaoDoAcerto = a => idsDoAcerto(a).map(plantao).find(Boolean);
+const horasDe = ids => ids.reduce((t, i) => t + (plantao(i) ? duracao(plantao(i)) : 0), 0);
+const faixa = p => { const f = iso(new Date(endOf(p))); return f === p.data ? `${p.ini} às ${p.fim}` : `${p.ini} às ${p.fim} de ${fmtDow(f)}`; };
+
+/* Choque de horário: dois plantões seus não podem se sobrepor (um que termina quando o outro começa é permitido).
+   Plantões passados ou trocados não contam. `ignorar` = ids a desconsiderar; `extras` = candidatos ainda não salvos. */
+function choque(c, ignorar, extras = []) {
+  const s = startOf(c), e = endOf(c);
+  return [...S.plantoes.filter(p => !(ignorar && ignorar.has(p.id)) && !cedido(p)), ...extras].find(p => startOf(p) < e && endOf(p) > s) || null;
+}
+const msgChoque = (d, q) => `${fmtDM(d)} choca com ${codOf(q)} ${sigla(vOf(q))} de ${fmtDM(q.data)} (${faixa(q)}). Dois plantões não podem se sobrepor.`;
+/* Dias bloqueados (evento, viagem, folga combinada): não aceitam plantão novo. */
+const bloqueioDia = d => S.bloqueios.find(b => b.ini <= d && d <= b.fim) || null;
+function bloqueio(c) {   /* um plantão noturno também ocupa o dia seguinte */
+  for (const d of [c.data, iso(new Date(endOf(c) - 1))]) { const b = bloqueioDia(d); if (b) return b; }
+  return null;
+}
+const periodoBloqueio = b => b.ini === b.fim ? fmtDM(b.ini) : `${fmtDM(b.ini)} a ${fmtDM(b.fim)}`;
+const msgBloqueio = (d, b) => `${fmtDM(d)} está bloqueado: ${b.titulo} (${periodoBloqueio(b)}). Remova o bloqueio para lançar plantão neste dia.`;
+const dataAcerto = a => plantaoDoAcerto(a)?.data || a.criado;
+const doLocal = (p, v) => v.id === 'avulso' ? !vinc(p.v) : p.v === v.id;
+/* Total combinado (pago ou não) em uma lista de repasses e trocas. */
+function totais(list) {
+  const lado = l => sum(list.filter(a => divida(a).lado === l), a => divida(a).total);
+  return {receber: lado('receber'), pagar: lado('pagar')};
+}
+function resumo(v, mes) {
+  const trab = S.plantoes.filter(p => doLocal(p, v) && monthOf(p.data) === mes && !cedido(p));
+  const acertos = S.acertos.filter(a => { const p = plantaoDoAcerto(a); return p && doLocal(p, v) && monthOf(p.data) === mes; });
+  return {qtd: trab.length, horas: trab.reduce((t, p) => t + duracao(p), 0), ...totais(acertos)};
+}
+function saldos() {
+  const map = new Map();
+  for (const a of [...S.acertos].sort((x, y) => dataAcerto(x).localeCompare(dataAcerto(y)))) {
+    if (!aberto(a)) continue;
+    if (!map.has(a.pessoa)) map.set(a.pessoa, {p: pessoa(a.pessoa), receber: [], pagar: [], devo: [], medeve: []});
+    const g = map.get(a.pessoa), d = divida(a), pd = plantaoDevido(a);
+    if (d.aberto > 0) g[d.lado].push(a);
+    if (pd) g[pd].push(a);
+  }
+  return [...map.values()].map(g => ({...g, aReceber: sum(g.receber, a => divida(a).aberto), aPagar: sum(g.pagar, a => divida(a).aberto)}))
+    .sort((a, b) => (b.aReceber - b.aPagar) - (a.aReceber - a.aPagar));
+}
+/* Sobreposições e jornadas acima de 24h nos próximos 60 dias. */
+function alertas() {
+  const from = today(), to = addDays(from, 60);
+  const list = S.plantoes.filter(p => !cedido(p) && p.data >= addDays(from, -2) && p.data <= to).sort(byTime);
+  const out = []; let bloco = null, ant = null;
+  const flush = () => { if (bloco && bloco.fim - bloco.ini > 24 * 36e5 && bloco.ultimo >= from) out.push({tipo:'warn', data: bloco.data, texto:`${fmtH((bloco.fim - bloco.ini) / 36e5)} seguidas a partir de ${fmtDow(bloco.data)}`}); };
+  for (const p of list) {
+    const s = startOf(p), e = endOf(p);
+    if (ant && s < endOf(ant) && p.data >= from) out.push({tipo:'bad', data: p.data, texto:`Choque de horário em ${fmtDow(p.data)}: ${codOf(ant)} ${sigla(vOf(ant))} e ${codOf(p)} ${sigla(vOf(p))}`});
+    if (bloco && s <= bloco.fim) { bloco.fim = Math.max(bloco.fim, e); bloco.ultimo = p.data; }
+    else { flush(); bloco = {ini: s, fim: e, data: p.data, ultimo: p.data}; }
+    if (!ant || e > endOf(ant)) ant = p;
+  }
+  flush();
+  for (const p of list) if (p.data >= from) { const b = bloqueio(p); if (b) out.push({tipo:'warn', data: p.data, texto:`Plantão em dia bloqueado (${b.titulo}) em ${fmtDow(p.data)}`}); }
+  return out.sort((a, b) => a.data.localeCompare(b.data));
+}
+
+/* ===== Lembretes (notificações do app) ===== */
+const LEMBRETE_PADRAO = {antes: {titulo: 'Plantão em {quando}', msg: '{turno} em {local}, das {hora} às {fim}.'}, vespera: {titulo: 'Plantão amanhã', msg: '{turno} em {local}: {faixa}.'}};
+function textoQuando(min) {
+  if (min >= 1440 && min % 1440 === 0) { const d = min / 1440; return d === 1 ? '1 dia' : `${d} dias`; }
+  if (min >= 60) { const h = Math.floor(min / 60), m = min % 60; return m ? `${h}h${pad(m)}` : (h === 1 ? '1 hora' : `${h} horas`); }
+  return min === 1 ? '1 minuto' : `${min} minutos`;
+}
+const quandoRegra = r => r.tipo === 'vespera' ? `na véspera, às ${r.hora}` : `${textoQuando(r.min)} antes`;
+function preencher(tpl, p, r) {
+  const v = vOf(p), mapa = {turno: TURNOS[p.turno].nome, cod: codOf(p), local: v.nome, sigla: sigla(v), hora: p.ini, fim: p.fim, data: fmtDow(p.data), faixa: faixa(p), dur: fmtH(duracao(p)), quando: r.tipo === 'vespera' ? 'amanhã' : textoQuando(r.min)};
+  return tpl.replace(/\{(\w+)\}/g, (m, k) => k in mapa ? mapa[k] : m);
+}
+/* Próximos avisos (até 45 dias) já com o texto pronto; o app Android agenda e dispara. */
+function gerarAlarmes() {
+  const L = S.lembretes;
+  if (!L.on || !L.regras.length) return [];
+  const now = Date.now(), lim = now + 45 * 864e5, out = [], vistos = new Set();
+  for (const p of S.plantoes.filter(x => !cedido(x)).sort(byTime)) {
+    const ini = startOf(p);
+    if (ini > lim || endOf(p) < now) continue;
+    for (const r of L.regras) {
+      if (r.v && r.v !== p.v) continue;
+      let t;
+      if (r.tipo === 'vespera') { const d = toDate(addDays(p.data, -1)); d.setHours(+r.hora.slice(0, 2), +r.hora.slice(3), 0, 0); t = d.getTime(); }
+      else t = ini - r.min * 6e4;
+      if (t <= now || t > lim) continue;
+      const base = LEMBRETE_PADRAO[r.tipo];
+      const titulo = preencher(r.titulo || base.titulo, p, r), texto = preencher(r.msg || base.msg, p, r), k = `${t}|${titulo}|${texto}`;
+      if (vistos.has(k)) continue;
+      vistos.add(k); out.push({t, titulo, texto});
+    }
+  }
+  return out.sort((a, b) => a.t - b.t).slice(0, 80);
+}
+
+/* ===== Dados para os widgets do app Android ===== */
+const COR_HEX = ['#0b7a78','#3d58c4','#a35f00','#bd3562','#7547bd','#2c7a30','#0a6fa8','#5a6870'];
+const corHex = v => COR_HEX[v.cor] || COR_HEX[7];
+function widgetSnapshot() {
+  const now = Date.now(), m0 = monthOf(today());
+  const meus = S.plantoes.filter(p => !cedido(p)).sort(byTime);
+  const proximos = meus.filter(p => endOf(p) > now - 36e5).slice(0, 40).map(p => ({
+    ini: startOf(p), fim: endOf(p), turno: TURNOS[p.turno].nome, cod: codOf(p), local: vOf(p).nome, sigla: sigla(vOf(p)),
+    cor: corHex(vOf(p)), noite: isNight(p), faixa: faixa(p), curta: `${p.ini} às ${p.fim}${iso(new Date(endOf(p))) === p.data ? '' : ' (+1)'}`
+  }));
+  const meses = {};
+  for (let i = -1; i <= 6; i++) {
+    const m = addMonths(m0, i), dias = {};
+    meus.filter(p => monthOf(p.data) === m).forEach(p => (dias[+p.data.slice(8)] || (dias[+p.data.slice(8)] = [])).push([codOf(p), corHex(vOf(p)), +duracao(p).toFixed(1)]));
+    meses[m] = dias;
+  }
+  const bloqueados = {};
+  for (let i = -1; i <= 6; i++) { const m = addMonths(m0, i); bloqueados[m] = Array.from({length: daysIn(m)}, (_, k) => k + 1).filter(d => bloqueioDia(`${m}-${pad(d)}`)); }
+  const locais = [...S.vinculos, ...(S.plantoes.some(p => !vinc(p.v)) ? [AVULSO] : [])];
+  return {v: 2, vazio: !S.vinculos.length && !S.plantoes.length, proximos, meses, bloqueados, alarmes: gerarAlarmes(), vinculos: locais.map(v => ({sigla: sigla(v), cor: corHex(v)}))};
+}
+let ultimoWidget = '';
+function syncWidgets() {
+  if (!window.AndroidBridge?.widgetData || Store.mode === 'loading') return;
+  try {
+    const j = JSON.stringify(widgetSnapshot());
+    if (j !== ultimoWidget) { ultimoWidget = j; AndroidBridge.widgetData(j); }
+  } catch (e) { /* os widgets só ficam desatualizados */ }
+}
+
+/* ===== Armazenamento =====
+   Na conta (db privado de cada pessoa) quando disponível; senão neste aparelho.
+   Os dados são divididos em documentos por mês/ano para ficarem pequenos. */
+const LS_KEY = 'plantao-em-dia:v1';
+const Store = {mode:'loading', col:null, saved:{}, queue:new Map(), busy:new Set(), failed:false, slow:false, problem:''};
+
+const stable = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(x => [x, v[x]])) : v);
+
+function toShards(st) {
+  const sh = {cfg: {vinculos: st.vinculos, pessoas: st.pessoas, bloqueios: st.bloqueios, lembretes: st.lembretes}};
+  const push = (k, item) => (sh[k] || (sh[k] = {items: []})).items.push(item);
+  const sorted = a => [...a].sort((x, y) => x.id.localeCompare(y.id));
+  sorted(st.plantoes).forEach(p => push('p-' + monthOf(p.data), p));
+  sorted(st.acertos).forEach(a => push('a-' + a.criado.slice(0, 4), a));
+  if (Object.keys(st.recebidos).length) sh.rec = {map: st.recebidos};
+  return sh;
+}
+function fromShards(sh) {
+  const raw = {vinculos: sh.cfg?.vinculos, pessoas: sh.cfg?.pessoas, bloqueios: sh.cfg?.bloqueios, lembretes: sh.cfg?.lembretes, plantoes: [], acertos: [], recebidos: sh.rec?.map};
+  for (const [k, d] of Object.entries(sh)) {
+    if (k.startsWith('p-') && Array.isArray(d.items)) raw.plantoes.push(...d.items);
+    if (k.startsWith('a-') && Array.isArray(d.items)) raw.acertos.push(...d.items);
+  }
+  return normalize(raw);
+}
+
+function save() {
+  if (Store.mode === 'loading') return;
+  const sh = toShards(S);
+  if (Store.mode === 'db') {
+    for (const k of new Set([...Object.keys(sh), ...Object.keys(Store.saved)])) {
+      const text = sh[k] ? stable(sh[k]) : null;
+      if (text === (Store.saved[k] ?? null)) continue;
+      if (text === null) delete Store.saved[k]; else Store.saved[k] = text;
+      Store.queue.set(k, text);
+      flush(k);
+    }
+  } else if (Store.mode === 'local') {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(sh)); Store.problem = ''; }
+    catch (e) { Store.problem = 'Este navegador não deixou salvar. Baixe um backup em Vínculos.'; }
+  }
+  paintStatus();
+}
+/* Uma escrita por vez em cada documento; sempre a versão mais nova. */
+async function flush(k) {
+  if (Store.busy.has(k)) return;
+  Store.busy.add(k);
+  while (Store.queue.has(k)) {
+    const text = Store.queue.get(k); Store.queue.delete(k);
+    const write = () => text === null ? Store.col.doc(k).delete() : Store.col.doc(k).set(JSON.parse(text));
+    try {
+      try { await write(); }
+      catch (e) { if (e.code !== 'unavailable') throw e; await new Promise(r => setTimeout(r, 800 + Math.random() * 800)); await write(); }
+      Store.problem = '';
+    } catch (e) {
+      delete Store.saved[k];
+      Store.problem = e.code === 'quota_exceeded' ? 'O armazenamento está cheio. Exclua plantões antigos.'
+        : e.code === 'invalid_argument' ? 'Não foi possível salvar. Seu acesso pode ser somente de leitura.'
+        : 'A última alteração não foi salva. Verifique a conexão e altere novamente.';
+      render();
+    }
+  }
+  Store.busy.delete(k);
+  paintStatus();
+}
+function statusText() {
+  if (Store.mode === 'loading') return 'Carregando…';
+  if (Store.problem) return 'Erro ao salvar';
+  if (Store.mode === 'local') return 'Salvo neste aparelho';
+  return Store.busy.size ? 'Salvando…' : 'Salvo na sua conta';
+}
+function paintStatus() { $$('[data-sync]').forEach(e => e.textContent = statusText()); }
+
+function initLocal() {
+  Store.mode = 'local';
+  let sh = null;
+  try { sh = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { /* sem armazenamento */ }
+  S = sh && sh.cfg ? fromShards(sh) : emptyState();
+  render();
+}
+async function initStore() {
+  render();
+  let db = null, id = null;
+  try {
+    if (window.claude?.use) {
+      const [d, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+      db = d; id = user ? await user.id() : null;
+    }
+  } catch (e) { db = null; }
+  if (!db || !id) return initLocal();
+  Store.col = db.collection('data/users/' + id);
+  const timer = setTimeout(() => { Store.slow = true; render(); }, 10000);
+  Store.col.onSnapshot(snap => {
+    const first = Store.mode === 'loading';
+    if (snap.empty && snap.metadata.fromCache) return;
+    if (!snap.metadata.fromCache) { clearTimeout(timer); Store.slow = false; }
+    if (snap.empty) {
+      if (first) { Store.mode = 'db'; S = emptyState(); render(); return; }
+      if (Store.queue.size || Store.busy.size) return;
+    }
+    const current = first ? {} : toShards(S);
+    let changed = first;
+    const seen = new Set();
+    for (const doc of snap.docs) {
+      seen.add(doc.id);
+      if (Store.busy.has(doc.id) || Store.queue.has(doc.id)) continue;
+      const text = stable(doc.data());
+      if (Store.saved[doc.id] !== text) { current[doc.id] = JSON.parse(text); Store.saved[doc.id] = text; changed = true; }
+    }
+    if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites)
+      for (const k of Object.keys(Store.saved))
+        if (!seen.has(k) && !Store.busy.has(k) && !Store.queue.has(k)) { delete Store.saved[k]; delete current[k]; changed = true; }
+    Store.mode = 'db';
+    if (changed) { if (!first) UI.desfazer = null; S = fromShards(current); render(); }
+    else paintStatus();
+  }, () => {
+    clearTimeout(timer);
+    if (Store.mode === 'loading') initLocal();
+    Store.problem = 'A conexão com sua conta foi encerrada. Recarregue a página para continuar sincronizando.';
+    render();
+  });
+}
+
+/* ===== Ícones ===== */
+const PATHS = {
+  home:'<path d="M3.5 11 12 4l8.5 7"/><path d="M6 10v10h12V10"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+  swap:'<path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/>',
+  wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>',
+  case:'<rect x="3" y="7.5" width="18" height="12.5" rx="3"/><path d="M9 7.5V5.8C9 4.8 9.8 4 10.8 4h2.4c1 0 1.800.8 1.8 1.8v1.7M3 13h18"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  down:'<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>',
+  trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>',
+  left:'<path d="m15 5-7 7 7 7"/>', right:'<path d="m9 5 7 7-7 7"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.700 1.7M18.7 5.3 17 7M7 17l-1.700 1.7"/>',
+  moon:'<path d="M20 14.5A8.500 8.5 0 0 1 9.5 4a8.500 8.5 0 1 0 10.5 10.5Z"/>',
+  alert:'<path d="M12 4 2.800 20h18.4L12 4Z"/><path d="M12 10v4.500M12 17.3v.1"/>',
+  out:'<path d="M7 17 17 7M9 7h8v8"/>', in:'<path d="M17 7 7 17M15 17H7V9"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  bell:'<path d="M6 17h12l-1.5-2V10.5a4.5 4.5 0 0 0-9 0V15L6 17Z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  repeat:'<path d="M17 3.500 20.5 7 17 10.5"/><path d="M3.5 12v-1a4 4 0 0 1 4-4h13M7 20.5 3.500 17 7 13.5"/><path d="M20.5 12v1a4 4 0 0 1-4 4h-13"/>'
+};
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
+
+/* ===== Navegação ===== */
+const ROUTES = [['inicio','Início','home'], ['agenda','Agenda','cal'], ['repasses','Repasses','swap'], ['receber','Receber','wallet'], ['vinculos','Vínculos','case']];
+const UI = {mes: monthOf(today()), dia: today(), filtro:'', aba:'abertos'};
+const route = () => ROUTES.some(r => r[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'inicio';
+
+function paintNav() {
+  const r = route(), n = Store.mode === 'loading' ? 0 : saldos().length;
+  const html = ROUTES.map(([id, nome, ic]) => `<a href="#${id}" ${id === r ? 'aria-current="page"' : ''}>${icon(ic)}<span>${nome}</span>${id === 'receber' && n ? `<span class="count" title="${n} colega(s) com acerto em aberto">${n}</span>` : ''}</a>`).join('');
+  $('#sidenav').innerHTML = html; $('#tabbar').innerHTML = html;
+  $('.fab').innerHTML = icon('plus');
+  $$('[data-act="backup"].fixo').forEach(b => b.innerHTML = icon('down') + 'Backup');
+}
+/* Faixa de avisos. O botão de desfazer/refazer fica na tela só por 4 segundos. */
+let desfazerArmado = null, timerDesfazer = 0;
+function paintBanner() {
+  const b = [];
+  if (Store.problem) b.push(`<div class="banner" role="alert">${esc(Store.problem)}</div>`);
+  if (Store.slow) b.push(`<div class="banner" role="alert">Ainda não consegui confirmar seus dados com sua conta. O que aparece pode estar desatualizado.</div>`);
+  if (UI.desfazer) b.push(`<div class="banner" role="status"><span>${esc(UI.desfazer.texto)}</span>${btn('desfazer-exclusao', UI.desfazer.btn || 'Desfazer', 'btn-primary btn-sm')}</div>`);
+  $('#banner').innerHTML = b.join('');
+  const d = UI.desfazer;
+  if (d && d !== desfazerArmado) {
+    desfazerArmado = d; clearTimeout(timerDesfazer);
+    timerDesfazer = setTimeout(() => { if (UI.desfazer === d) { UI.desfazer = null; paintBanner(); } }, 4000);
+  }
+}
+function render() {
+  reindex(); paintNav(); paintStatus();
+  paintBanner();
+  $('#view').innerHTML = Store.mode === 'loading'
+    ? '<div class="skeleton"></div><div class="skeleton"></div><p class="muted">Carregando seus plantões…</p>'
+    : VIEWS[route()]();
+  syncWidgets();
+}
+
+const emptyBox = (titulo, texto, acao = '') => `<div class="empty"><b>${titulo}</b><span>${texto}</span>${acao}</div>`;
+const btn = (act, label, cls = '', attrs = '') => `<button type="button" class="btn ${cls}" data-act="${act}" ${attrs}>${label}</button>`;
+const initials = n => n.replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+
+function chip(p) {
+  const v = vOf(p), c = cedido(p), ass = IX[p.id]?.ass;
+  return `<span class="chip v${v.cor} ${c ? 'ced' : ''}" title="${esc(`${TURNOS[p.turno].nome} ${v.nome}${c ? ' (passado)' : ''}`)}">${ass ? '↙ ' : ''}${esc(codOf(p))}<span class="where"> ${esc(sigla(v))}</span></span>`;
+}
+/* "Pelo dia dom, 06/12 · SD HM + ..." ou "a combinar" quando o outro lado ainda não tem data. */
+const diaDaTroca = (ids, prefixo) => {
+  const l = ids.filter(plantao);
+  if (!l.length) return `${esc(prefixo)} a combinar`;
+  return l.length === 1 ? `${esc(prefixo)} ${esc(shiftText(l[0]))}` : `${esc(prefixo)}:<br>${l.map(i => esc(shiftText(i))).join('<br>')}`;
+};
+/* Linha de um plantão com ações */
+function shiftItem(p, withDate) {
+  const v = vOf(p), r = IX[p.id] || {}, notes = [];
+  if (r.ass) notes.push(`<span class="status good">${r.ass.tipo === 'troca' ? 'Troca: fazendo por' : 'Peguei de'} ${esc(pessoa(r.ass.pessoa).nome)}${divida(r.ass).total ? ' · ' + money(divida(r.ass).total) : ''}</span>`);
+  if (r.ced) notes.push(`<span class="status warn">${r.ced.tipo === 'troca' ? 'Troca: quem faz é' : 'Passei para'} ${esc(pessoa(r.ced.pessoa).nome)}${divida(r.ced).total ? ' · ' + money(divida(r.ced).total) : ''}</span>`);
+  /* troca: mostra o dia do plantão que foi dado em troca */
+  if (r.ass?.tipo === 'troca') notes.push(`<span class="status good">${diaDaTroca(r.ass.meus, 'Pelo dia')}</span>`);
+  if (r.ced?.tipo === 'troca') notes.push(`<span class="status warn">${diaDaTroca(r.ced.facos, 'Em troca, você faz')}</span>`);
+  return `<div class="item">
+    <div class="code v${v.cor} ${cedido(p) ? 'ced' : ''}">${esc(codOf(p))}</div>
+    <div class="grow">
+      <b>${esc(v.nome)}</b>
+      <div class="small muted">${withDate ? esc(fmtDow(p.data)) + ' · ' : ''}${faixa(p)} (${fmtH(duracao(p))})</div>
+      ${p.obs ? `<div class="small">${esc(p.obs)}</div>` : ''}
+      ${notes.length ? `<div class="row">${notes.join('')}</div>` : ''}
+      <div class="row">
+        ${!r.ced ? btn('passar', 'Repassar', 'btn-sm', `data-id="${p.id}"`) + btn('trocar', 'Trocar', 'btn-sm', `data-id="${p.id}"`) : ''}
+        ${(r.ced || r.ass) ? btn('desfazer-acerto', (r.ced || r.ass).tipo === 'troca' ? 'Desfazer troca' : 'Desfazer repasse', 'btn-sm', `data-id="${(r.ced || r.ass).id}"`) : ''}
+        ${btn('editar-plantao', 'Editar', 'btn-sm btn-ghost', `data-id="${p.id}"`)}
+        ${btn('excluir-plantao', 'Excluir', 'btn-sm btn-ghost btn-danger', `data-id="${p.id}"`)}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ===== Início ===== */
+function viewInicio() {
+  const t = today(), now = Date.now(), mes = monthOf(t);
+  if (!S.vinculos.length && !S.plantoes.length) return `<div class="head"><h1>Vamos montar sua escala</h1></div><div class="panel">${emptyBox('Comece pelo primeiro vínculo', 'Cadastre onde você trabalha. Depois é só marcar sua escala no calendário.', btn('novo-vinculo', 'Cadastrar vínculo', 'btn-primary') + btn('importar', 'Já tenho um backup'))}</div>`;
+  const meus = S.plantoes.filter(p => !cedido(p)).sort(byTime);
+  const next = meus.find(p => endOf(p) > now);
+  let hero;
+  if (next) {
+    const s = startOf(next), v = vOf(next), d = diffDays(t, next.data);
+    const horas = Math.round((s - now) / 36e5);
+    const quando = s <= now ? 'Você está de plantão agora' : horas < 1 ? 'Seu plantão começa em menos de 1 hora' : horas < 24 ? `Próximo plantão em ${horas}h` : d === 1 ? 'Próximo plantão é amanhã' : `Próximo plantão em ${d} dias`;
+    hero = `<section class="sky ${isNight(next) ? 'sky-night' : 'sky-day'}">
+      <div class="sky-top"><div class="stack"><span class="when">${quando}</span><h2>${esc(TURNOS[next.turno].nome)}</h2><span>${esc(fmtLong(next.data))} · ${faixa(next)}</span></div>${icon(isNight(next) ? 'moon' : 'sun')}</div>
+      <div class="row"><span class="tag"><span class="dot v${v.cor}" style="background:var(--c)"></span>${esc(v.nome)}</span>${IX[next.id]?.ass ? `<span class="tag">Pelo colega ${esc(pessoa(IX[next.id].ass.pessoa).nome)}${IX[next.id].ass.tipo === 'troca' && IX[next.id].ass.meus.some(plantao) ? ' · troca do dia ' + esc(IX[next.id].ass.meus.map(plantao).filter(Boolean).map(q => fmtDM(q.data)).join(', ')) : ''}</span>` : ''}</div>
+    </section>`;
+  } else hero = `<section class="sky sky-free"><span class="when">Agenda livre</span><h2>Nenhum plantão pela frente</h2><div class="row">${btn('novo-plantao', 'Lançar plantão', 'btn-primary')}${btn('escala', 'Gerar escala')}</div></section>`;
+
+  const week = Array.from({length: 7}, (_, i) => addDays(t, i)).map(day => {
+    const l = S.plantoes.filter(p => p.data === day).sort(byTime);
+    return `<button type="button" class="${day === t ? 'today' : ''}" data-act="ver-dia" data-dia="${day}" aria-label="${esc(fmtLong(day))}, ${l.length} plantão(ões)"><small>${DOW[toDate(day).getDay()]}</small><b>${toDate(day).getDate()}</b>${l.map(chip).join('') || '<span class="small muted">–</span>'}</button>`;
+  }).join('');
+
+  const doMes = S.plantoes.filter(p => monthOf(p.data) === mes && !cedido(p));
+  const doMesRep = totais(S.acertos.filter(a => monthOf(dataAcerto(a)) === mes));
+  const saldoMes = cents(doMesRep.receber - doMesRep.pagar);
+  const folgas = daysIn(mes) - new Set(doMes.map(p => p.data)).size;
+  const sal = saldos();
+  const alerts = alertas().slice(0, 4);
+  const pend = sal.slice(0, 4).map(g => {
+    const parts = [];
+    if (g.aReceber) parts.push(`<span class="good">te deve ${money(g.aReceber)}</span>`);
+    if (g.aPagar) parts.push(`<span class="bad">você deve ${money(g.aPagar)}</span>`);
+    if (g.medeve.length) parts.push(`te deve ${g.medeve.length} plantão(ões)`);
+    if (g.devo.length) parts.push(`você deve ${g.devo.length} plantão(ões)`);
+    return `<div class="item"><div class="avatar">${esc(initials(g.p.nome))}</div><div class="grow"><b>${esc(g.p.nome)}</b><div class="small">${parts.join(' · ')}</div></div></div>`;
+  }).join('');
+
+  return `<div class="head"><div><h1>${new Date().getHours() < 12 ? 'Bom dia' : new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite'}</h1><p>Hoje é ${esc(fmtLong(t))}</p></div></div>
+  <div class="cols">
+    <div class="stack">
+      ${hero}
+      <section class="section"><h2>Próximos 7 dias</h2><div class="week">${week}</div></section>
+      ${alerts.length ? `<section class="section"><h2>Atenção na escala</h2>${alerts.map(a => `<div class="alert ${a.tipo}">${icon('alert')}<span>${esc(a.texto)}</span></div>`).join('')}</section>` : ''}
+    </div>
+    <div class="stack">
+      <section class="stack"><h2 style="text-transform:capitalize">${esc(monthName(mes))}</h2>
+        <div class="stats">
+          <div><b>${doMes.length}</b><span>plantões seus</span></div>
+          <div><b>${fmtH(doMes.reduce((x, p) => x + duracao(p), 0))}</b><span>de trabalho</span></div>
+          <div><b class="${saldoMes < 0 ? 'bad' : ''}">${money(saldoMes)}</b><span>saldo de repasses do mês</span></div>
+          <div><b>${folgas}</b><span>dias sem iniciar plantão</span></div>
+        </div>
+      </section>
+      <section class="panel"><div class="row between"><h2>Acertos em aberto</h2><a class="btn btn-sm btn-ghost" href="#receber">Ver tudo</a></div>
+        <div class="list">${pend || emptyBox('Tudo acertado', 'Ninguém deve nada a ninguém.')}</div></section>
+    </div>
+  </div>`;
+}
+
+/* ===== Agenda ===== */
+function viewAgenda() {
+  const m = UI.mes, t = today(), first = m + '-01', start = addDays(first, -toDate(first).getDay());
+  const total = Math.ceil((toDate(first).getDay() + daysIn(m)) / 7) * 7;
+  if (UI.filtro && UI.filtro !== 'avulso' && !vinc(UI.filtro)) UI.filtro = '';
+  const show = p => !UI.filtro || (UI.filtro === 'avulso' ? !vinc(p.v) : p.v === UI.filtro);
+  const byDay = {};
+  S.plantoes.filter(show).sort(byTime).forEach(p => (byDay[p.data] || (byDay[p.data] = [])).push(p));
+  const cells = Array.from({length: total}, (_, i) => addDays(start, i)).map(d => {
+    const l = byDay[d] || [], bq = bloqueioDia(d);
+    return `<button type="button" class="${monthOf(d) !== m ? 'out' : ''} ${d === t ? 'today' : ''} ${d === UI.dia ? 'sel' : ''} ${bq ? 'blk' : ''}" data-act="dia" data-dia="${d}" aria-pressed="${d === UI.dia}" aria-label="${esc(fmtLong(d))}${bq ? ', bloqueado: ' + esc(bq.titulo) : ''}${l.length ? ': ' + esc(l.map(p => `${TURNOS[p.turno].nome} ${vOf(p).nome}${cedido(p) ? ' passado' : ''}`).join(', ')) : ''}"><span class="num">${toDate(d).getDate()}</span>${bq ? `<span class="chip bloq" title="${esc(bq.titulo)}">🔒<span class="where"> ${esc(bq.titulo)}</span></span>` : ''}${l.slice(0, 3).map(chip).join('')}${l.length > 3 ? `<span class="small muted">+${l.length - 3}</span>` : ''}</button>`;
+  }).join('');
+  const hasAvulso = S.plantoes.some(p => !vinc(p.v));
+  const filtros = [`<button type="button" class="pill-btn" data-act="filtro" data-id="" aria-pressed="${!UI.filtro}">Todos</button>`,
+    ...[...S.vinculos, ...(hasAvulso ? [AVULSO] : [])].map(v => `<button type="button" class="pill-btn" data-act="filtro" data-id="${v.id}" aria-pressed="${UI.filtro === v.id}"><span class="dot v${v.cor}"></span>${esc(sigla(v))}</button>`)].join('');
+  const dia = (byDay[UI.dia] || []), bqDia = bloqueioDia(UI.dia);
+  const bloqueiosFuturos = S.bloqueios.filter(b => b.fim >= t).sort((a, b) => a.ini.localeCompare(b.ini));
+  const porLocal = [...S.vinculos, AVULSO].filter(v => !UI.filtro || v.id === UI.filtro).map(v => ({v, ...resumo(v, m)})).filter(x => x.qtd || x.receber || x.pagar);
+  const noMes = S.plantoes.filter(p => monthOf(p.data) === m && show(p)).length;
+  return `<div class="head"><div><h1>Agenda</h1><p>Toque em um dia para ver, repassar ou trocar.</p></div>
+      <div class="row">${btn('escala', icon('cal') + 'Gerar escala', 'btn-primary')}${btn('copiar-escala', 'Copiar escala')}</div></div>
+    <div class="filters" role="group" aria-label="Filtrar por vínculo">${filtros}</div>
+    <div class="cols">
+      <div>
+        <div class="cal-bar"><button type="button" class="icon-btn" data-act="mes" data-n="-1" aria-label="Mês anterior">${icon('left')}</button><h2>${esc(monthName(m))}</h2>${btn('hoje', 'Hoje', 'btn-sm')}<button type="button" class="icon-btn" data-act="mes" data-n="1" aria-label="Próximo mês">${icon('right')}</button></div>
+        <div class="cal">${DOW.map(d => `<div class="dow">${d}</div>`).join('')}${cells}</div>
+        <p class="small muted" style="margin-top:8px">Tracejado: plantão que você passou. Seta ↙: plantão que você faz por um colega. Faixas cinza com 🔒: dia bloqueado.</p>
+        ${noMes ? `<div class="row" style="margin-top:12px">${btn('apagar-mes', icon('trash') + `Apagar plantões de ${MESES[Number(m.slice(5)) - 1]} (${noMes})`, 'btn-danger btn-block')}</div>` : ''}
+      </div>
+      <div class="stack">
+        <section class="panel" id="painel-dia"><div class="row between"><h2>${esc(fmtDow(UI.dia))}</h2><div class="row" style="margin:0">${btn('novo-bloqueio', icon('lock') + 'Bloquear', 'btn-sm', `data-dia="${UI.dia}"`)}${btn('novo-plantao', icon('plus') + 'Plantão', 'btn-sm btn-primary', `data-dia="${UI.dia}"`)}</div></div>
+          ${bqDia ? `<div class="alert">${icon('lock')}<div class="grow"><b>Dia bloqueado: ${esc(bqDia.titulo)}</b><div class="small muted">${esc(periodoBloqueio(bqDia))}</div><div class="row">${btn('editar-bloqueio', 'Editar', 'btn-sm', `data-id="${bqDia.id}"`)}${btn('excluir-bloqueio', 'Remover bloqueio', 'btn-sm btn-ghost btn-danger', `data-id="${bqDia.id}"`)}</div></div></div>` : ''}
+          <div class="list">${dia.map(p => shiftItem(p)).join('') || emptyBox('Dia livre', UI.filtro ? 'Nenhum plantão deste vínculo.' : 'Nenhum plantão neste dia.')}</div></section>
+        <section class="panel"><div class="row between"><h2>Dias bloqueados</h2>${btn('novo-bloqueio', icon('lock') + 'Bloquear', 'btn-sm', `data-dia="${UI.dia}"`)}</div>
+          <div class="list">${bloqueiosFuturos.map(b => `<div class="item"><div class="avatar">${icon('lock')}</div><div class="grow"><b>${esc(b.titulo)}</b><div class="small muted">${esc(periodoBloqueio(b))}${b.ini.slice(0, 4) !== t.slice(0, 4) ? ' de ' + b.ini.slice(0, 4) : ''}</div></div>${btn('dia', 'Ver', 'btn-sm btn-ghost', `data-dia="${b.ini < t ? t : b.ini}"`)}${btn('editar-bloqueio', 'Editar', 'btn-sm btn-ghost', `data-id="${b.id}"`)}</div>`).join('') || emptyBox('Nenhum dia bloqueado', 'Reserve dias para evento, viagem ou folga combinada. O app não deixa lançar plantão neles.')}</div></section>
+        <section class="panel"><div class="row between"><h2>Resumo do mês</h2></div>
+          <div class="list">${porLocal.map(x => `<div class="item"><span class="dot v${x.v.cor}" style="margin-top:6px"></span><div class="grow"><b>${esc(x.v.nome)}</b><div class="small muted">${x.qtd} plantão(ões) · ${fmtH(x.horas)}</div></div><div class="val small">${x.receber ? `<div class="good">+ ${money(x.receber)}</div>` : ''}${x.pagar ? `<div class="bad">− ${money(x.pagar)}</div>` : ''}</div></div>`).join('') || emptyBox('Sem plantões', 'Lance plantões ou marque sua escala para este mês.')}</div></section>
+      </div>
+    </div>`;
+}
+
+/* ===== Repasses e trocas ===== */
+const listaTexto = ids => ids.map(shiftText).join(' + ');
+const textoAcerto = a => listaTexto(idsDoAcerto(a));
+const nPlantoes = n => n > 1 ? `${n} plantões` : `${n} plantão`;
+function shiftText(id) { const p = plantao(id); return p ? `${fmtDow(p.data)} · ${codOf(p)} ${sigla(vOf(p))}` : ''; }
+function acertoItem(a) {
+  const d = divida(a), pd = plantaoDevido(a), nome = pessoa(a.pessoa).nome;
+  let titulo, linhas = [], status = [], ic;
+  if (a.tipo === 'repasse') {
+    ic = a.dir === 'passei' ? 'out' : 'in';
+    titulo = a.dir === 'passei' ? `Passei para ${nome}` : `Peguei de ${nome}`;
+    linhas.push(shiftText(a.plantao));
+    if (a.pagador === 'direto') status.push(['', a.dir === 'passei' ? 'O local paga direto ao colega' : 'O local paga direto a você']);
+    else if (!d.aberto) status.push(['good', 'Quitado']);
+    else {
+      status.push([d.lado === 'receber' ? 'good' : 'bad', `${d.lado === 'receber' ? 'A receber' : 'A pagar'} ${money(d.aberto)}`]);
+      if (d.pago) status.push(['', `Já pago ${money(d.pago)}`]);
+    }
+  } else {
+    ic = 'swap'; titulo = `Troca com ${nome}`;
+    linhas.push(a.meus.length ? `${nome} faz ${a.meus.length > 1 ? 'os meus' : 'o meu'}: ${listaTexto(a.meus)}` : `Plantão meu para ${nome}: a combinar`);
+    linhas.push(a.facos.length ? `Eu faço: ${listaTexto(a.facos)}` : `Plantão que farei: a combinar`);
+    if (pd) status.push(['warn', pd === 'devo' ? `Você deve ${nPlantoes(a.meus.length)}` : `Te deve ${nPlantoes(a.facos.length)}`]);
+    else status.push(['good', a.baixa ? 'Devolução baixada' : 'Troca fechada']);
+    if (a.meus.length && a.facos.length) {
+      const m = horasDe(a.meus), f = horasDe(a.facos);
+      status.push(['', `${a.meus.length} por ${a.facos.length}`]);
+      status.push(m === f ? ['', `${fmtH(m)} de cada lado`] : ['warn', `Horas: você passa ${fmtH(m)}, faz ${fmtH(f)}`]);
+    }
+    if (d.total) status.push(d.aberto ? [d.lado === 'receber' ? 'good' : 'bad', `${d.lado === 'receber' ? 'A receber' : 'A pagar'} ${money(d.aberto)}`] : ['good', 'Diferença quitada']);
+  }
+  if (d.aberto && a.venc) { const late = a.venc < today(); status.push([late ? 'bad' : '', `${late ? 'Venceu' : 'Vence'} ${fmtDM(a.venc)}`]); }
+  return `<div class="item acerto"><div class="avatar">${icon(ic)}</div><div class="grow">
+    <div class="row between" style="margin:0"><b>${esc(titulo)}</b>${a.tipo === 'repasse' && a.pagador === 'entre' ? `<span class="val">${money(a.valor)}</span>` : ''}</div>
+    ${linhas.map(l => `<div class="small muted">${esc(l)}</div>`).join('')}
+    ${a.obs ? `<div class="small">${esc(a.obs)}</div>` : ''}
+    <div class="row">${status.map(([c, s]) => `<span class="status ${c}">${esc(s)}</span>`).join('')}</div>
+    <div class="row">
+      ${d.aberto ? btn('pagar', d.lado === 'receber' ? 'Registrar recebimento' : 'Registrar pagamento', 'btn-sm btn-primary', `data-id="${a.id}"`) : ''}
+      ${pd ? btn('devolucao', 'Definir devolução', 'btn-sm', `data-id="${a.id}"`) + btn('baixa', 'Dar baixa', 'btn-sm btn-ghost', `data-id="${a.id}"`) : ''}
+      ${a.pags.length ? btn('desfazer-pag', 'Desfazer último pagamento', 'btn-sm btn-ghost', `data-id="${a.id}"`) : ''}
+      ${btn('compartilhar-acerto', icon('out') + 'Compartilhar', 'btn-sm', `data-id="${a.id}"`)}
+      ${btn('editar-acerto', 'Editar', 'btn-sm btn-ghost', `data-id="${a.id}"`)}
+      ${btn('desfazer-acerto', a.tipo === 'troca' ? 'Desfazer troca' : 'Desfazer repasse', 'btn-sm btn-ghost btn-danger', `data-id="${a.id}"`)}
+    </div></div></div>`;
+}
+/* Atalho para montar a mensagem de trocas e repasses de cada colega. */
+function painelCompartilhar() {
+  const gente = S.pessoas.filter(p => S.acertos.some(a => a.pessoa === p.id));
+  if (!gente.length) return '';
+  return `<section class="panel" style="margin-bottom:14px"><h3>Compartilhar com um colega</h3>
+    <p class="small muted" style="margin:4px 0 10px">Monta uma mensagem com as trocas e os repasses combinados com a pessoa, pronta para o WhatsApp.</p>
+    <div class="row">${gente.map(p => btn('compartilhar', esc(p.nome), 'btn-sm', `data-id="${p.id}"`)).join('')}</div></section>`;
+}
+function viewRepasses() {
+  const f = UI.aba;
+  const tabs = [['abertos','Em aberto'], ['repasse','Repasses'], ['troca','Trocas'], ['todos','Tudo']];
+  const list = S.acertos.filter(a => f === 'todos' || (f === 'abertos' ? aberto(a) : a.tipo === f)).sort((a, b) => dataAcerto(b).localeCompare(dataAcerto(a)));
+  const groups = {};
+  list.forEach(a => (groups[monthOf(dataAcerto(a))] || (groups[monthOf(dataAcerto(a))] = [])).push(a));
+  return `<div class="head"><div><h1>Repasses e trocas</h1><p>Quem fez o plantão de quem, e o que ficou combinado.</p></div>
+    <div class="row">${btn('novo-passei', icon('out') + 'Passei')}${btn('novo-peguei', icon('in') + 'Peguei')}${btn('nova-troca', icon('swap') + 'Troca', 'btn-primary')}</div></div>
+    ${painelCompartilhar()}
+    <div class="filters" role="group" aria-label="Filtrar">${tabs.map(([k, n]) => `<button type="button" class="pill-btn" data-act="aba" data-id="${k}" aria-pressed="${f === k}">${n}</button>`).join('')}</div>
+    ${Object.entries(groups).map(([m, l]) => `<section class="section"><h2 style="text-transform:capitalize">${esc(monthName(m))}</h2><div class="panel list">${l.map(acertoItem).join('')}</div></section>`).join('')
+      || `<div class="panel">${emptyBox(f === 'abertos' ? 'Nada em aberto' : 'Nenhum registro', 'Use os botões acima quando passar, pegar ou trocar um plantão.')}</div>`}`;
+}
+
+/* ===== Receber ===== */
+function personCard(g) {
+  const net = cents(g.aReceber - g.aPagar), id = g.p.id;
+  const line = a => {
+    const d = divida(a), s = a.tipo === 'repasse' ? shiftText(a.plantao) : 'Diferença de troca · ' + textoAcerto(a);
+    const late = a.venc && a.venc < today();
+    return `<div class="item"><div class="grow"><div class="small"><b>${d.lado === 'receber' ? 'Te deve' : 'Você deve'}</b> · ${esc(s)}</div>
+      <div class="small ${late ? 'bad' : 'muted'}">${d.pago ? `Pago ${money(d.pago)} de ${money(d.total)}` : a.venc ? '' : 'Sem data combinada'}${a.venc ? `${d.pago ? ' · ' : ''}${late ? 'venceu' : 'vence'} ${fmtDM(a.venc)}` : ''}</div></div>
+      <div class="stack" style="align-items:flex-end;gap:6px"><span class="val ${d.lado === 'receber' ? 'good' : 'bad'}">${money(d.aberto)}</span>${btn('pagar', d.lado === 'receber' ? 'Recebi' : 'Paguei', 'btn-sm', `data-id="${a.id}"`)}</div></div>`;
+  };
+  const shiftLine = (a, k) => `<div class="item"><div class="grow"><div class="small"><b>${k === 'devo' ? `Você deve ${nPlantoes(a.meus.length)}` : `Te deve ${nPlantoes(a.facos.length)}`}</b></div><div class="small muted">${k === 'devo' ? 'Fez o seu em ' : 'Você fez o dele(a) em '}${esc(listaTexto(k === 'devo' ? a.meus : a.facos))}</div></div>${btn('devolucao', 'Combinar', 'btn-sm', `data-id="${a.id}"`)}</div>`;
+  const hasMoney = g.aReceber || g.aPagar;
+  return `<article class="panel person">
+    <div class="person-head"><div class="avatar">${esc(initials(g.p.nome))}</div><div class="grow"><h3>${esc(g.p.nome)}</h3></div>
+      ${hasMoney ? `<div class="val ${net > 0 ? 'good' : net < 0 ? 'bad' : ''}"><small>${net > 0 ? 'saldo: te deve' : net < 0 ? 'saldo: você deve' : 'saldo zerado'}</small>${money(Math.abs(net))}</div>` : '<span class="status warn">Plantão pendente</span>'}</div>
+    <div class="list">${[...g.receber, ...g.pagar].map(line).join('')}${g.medeve.map(a => shiftLine(a, 'medeve')).join('')}${g.devo.map(a => shiftLine(a, 'devo')).join('')}</div>
+    <div class="row">
+      ${g.aReceber || g.medeve.length ? btn('cobrar', 'Mensagem de cobrança', 'btn-sm btn-primary', `data-id="${id}"`) : ''}
+      ${g.aReceber && g.aPagar ? btn('compensar', `Compensar ${money(Math.min(g.aReceber, g.aPagar))}`, 'btn-sm', `data-id="${id}"`) : ''}
+      ${hasMoney ? btn('quitar', 'Quitar tudo', 'btn-sm', `data-id="${id}"`) : ''}
+    </div></article>`;
+}
+function viewReceber() {
+  const now = monthOf(today()), sal = saldos();
+  const colRec = sum(sal, g => g.aReceber), colPag = sum(sal, g => g.aPagar);
+  const baixas = S.acertos.flatMap(a => divida(a).lado ? a.pags.map(p => ({...p, lado: divida(a).lado, nome: pessoa(a.pessoa).nome})) : []);
+  const noMes = lado => sum(baixas.filter(b => b.lado === lado && !b.comp && monthOf(b.data) === now), b => b.valor);
+  const meses = [...new Set(S.acertos.filter(a => divida(a).total).map(a => monthOf(dataAcerto(a))))].sort().reverse().slice(0, 12);
+  const porMes = meses.map(m => {
+    const list = S.acertos.filter(a => monthOf(dataAcerto(a)) === m), t = totais(list), saldo = cents(t.receber - t.pagar);
+    const falta = sum(list, a => divida(a).aberto);
+    return `<div class="item"><div class="grow"><b style="text-transform:capitalize">${esc(monthName(m))}</b>
+      <div class="small"><span class="good">A seu favor ${money(t.receber)}</span> · <span class="bad">Você deve ${money(t.pagar)}</span></div>
+      <div class="row"><span class="status ${falta ? 'warn' : 'good'}">${falta ? `Em aberto ${money(falta)}` : 'Tudo quitado'}</span></div></div>
+      <div class="val ${saldo < 0 ? 'bad' : ''}">${money(saldo)}<div class="small muted">saldo</div></div></div>`;
+  }).join('');
+  const hist = baixas.sort((a, b) => b.data.localeCompare(a.data)).slice(0, 15);
+  return `<div class="head"><div><h1>A receber</h1><p>Somente repasses e diferenças de troca. Salário não entra nas contas.</p></div></div>
+    <section class="total">
+      <div><div>Repasses a receber</div><div class="big">${money(colRec)}</div><div class="small" style="opacity:.8">Em ${MESES[Number(now.slice(5)) - 1]}: recebido ${money(noMes('receber'))} · pago ${money(noMes('pagar'))}</div></div>
+      <dl><div><dt>Colegas te devem</dt><dd>${money(colRec)}</dd></div><div><dt>Você deve a colegas</dt><dd>− ${money(colPag)}</dd></div><div><dt>Saldo líquido</dt><dd>${money(cents(colRec - colPag))}</dd></div></dl>
+    </section>
+    <div class="cols even" style="margin-top:22px">
+      <section class="stack"><h2>Quem te deve e a quem você deve</h2>${sal.map(personCard).join('') || `<div class="panel">${emptyBox('Tudo acertado', 'Quando houver repasse ou troca pendente, a pessoa aparece aqui.', btn('novo-peguei', 'Registrar plantão que peguei'))}</div>`}</section>
+      <section class="stack"><h2>Repasses por mês</h2>
+        <div class="panel list">${porMes || emptyBox('Sem repasses ainda', 'O mês de cada repasse é o da data do plantão.')}</div>
+        ${hist.length ? `<h3>Últimos pagamentos</h3><div class="panel list">${hist.map(h => `<div class="item"><div class="grow"><b>${esc(h.nome)}</b><div class="small muted">${fmtDM(h.data)} · ${h.comp ? 'Compensação' : h.lado === 'receber' ? 'Colega te pagou' : 'Você pagou'}</div></div><span class="val ${h.lado === 'pagar' ? 'bad' : 'good'}">${h.lado === 'pagar' ? '− ' : ''}${money(h.valor)}</span></div>`).join('')}</div>` : ''}
+      </section>
+    </div>`;
+}
+
+/* ===== Vínculos ===== */
+/* Versão do app Android e último erro de widget (ajuda a saber qual APK está instalado). */
+function infoApp() {
+  let ver = '', erro = '';
+  try { ver = window.AndroidBridge?.versao?.() || ''; erro = window.AndroidBridge?.erroWidget?.() || ''; } catch (e) { /* fora do app */ }
+  if (!ver) return '';
+  return `<p class="small muted" style="margin-top:18px;text-align:center">App Escala, versão ${esc(ver)}${erro ? `<br>Último erro de widget: ${esc(erro)}` : ''}</p>`;
+}
+function painelLembretes() {
+  const L = S.lembretes, app = !!window.AndroidBridge?.widgetData;
+  let perm = true; try { if (app && AndroidBridge.permissaoNotificacoes) perm = !!AndroidBridge.permissaoNotificacoes(); } catch (e) { /* segue */ }
+  const regras = L.regras.map(r => `<div class="item"><div class="avatar">${icon('bell')}</div><div class="grow"><b>${esc(quandoRegra(r))}</b><div class="small muted">${r.v ? esc(vinc(r.v)?.nome || 'Local removido') : 'Todos os locais'}${r.titulo || r.msg ? ' · texto personalizado' : ''}</div><div class="row">${btn('editar-lembrete', 'Editar', 'btn-sm', `data-id="${r.id}"`)}${btn('excluir-lembrete', 'Excluir', 'btn-sm btn-ghost btn-danger', `data-id="${r.id}"`)}</div></div></div>`).join('');
+  return `<section class="panel stack" style="margin-top:22px"><div class="row between"><h2>Lembretes de plantão</h2><span class="status ${L.on ? 'good' : ''}">${L.on ? 'Ligados' : 'Desligados'}</span></div>
+    <p class="small muted">${app ? 'Avisos do aplicativo antes de cada plantão, com o texto que você quiser.' : 'Os avisos tocam no aplicativo Android. Aqui você só monta as regras, que vão junto no backup.'}</p>
+    ${L.on && app && !perm ? `<div class="alert bad">${icon('alert')}<div class="grow">O Android está bloqueando as notificações da Escala.<div class="row">${btn('pedir-notif', 'Permitir notificações', 'btn-sm btn-primary')}</div></div></div>` : ''}
+    <div class="list">${regras || emptyBox('Nenhum lembrete', 'Crie um aviso, por exemplo: 2 horas antes ou na véspera às 20:00.')}</div>
+    <div class="row">${btn('novo-lembrete', icon('plus') + 'Novo lembrete', 'btn-sm')}${btn('lembretes-ativar', L.on ? 'Desligar lembretes' : 'Ligar lembretes', L.on ? 'btn-sm btn-ghost' : 'btn-sm btn-primary')}${app && L.on ? btn('testar-notif', 'Testar aviso', 'btn-sm btn-ghost') : ''}</div></section>`;
+}
+function viewVinculos() {
+  const mes = monthOf(today());
+  const cards = S.vinculos.map(v => {
+    const c = resumo(v, mes);
+    const vals = ['SD','SN','M','T','P24'].filter(k => v.valores[k]).map(k => `<span class="status">${TURNOS[k].cod} · ${money(v.valores[k])}</span>`).join('');
+    return `<article class="vcard v${v.cor}"><header><h3>${esc(v.nome)}</h3><b>${esc(sigla(v))}</b></header><div class="body">
+      <div class="kv"><span>Contrato</span><span>${esc(v.tipo || '—')}</span></div>
+      ${vals ? `<div class="small muted">Valor usual do repasse</div><div class="values">${vals}</div>` : ''}
+      <div class="kv"><span>Neste mês</span><span>${c.qtd} plantões · ${fmtH(c.horas)}</span></div>
+      <div class="kv"><span>Repasses do mês</span><span><span class="good">+ ${money(c.receber)}</span> · <span class="bad">− ${money(c.pagar)}</span></span></div>
+      <div class="row">${btn('escala', 'Gerar escala', 'btn-sm btn-primary', `data-id="${v.id}"`)}${btn('editar-vinculo', 'Editar', 'btn-sm', `data-id="${v.id}"`)}${btn('excluir-vinculo', 'Excluir', 'btn-sm btn-ghost btn-danger', `data-id="${v.id}"`)}</div>
+    </div></article>`;
+  }).join('');
+  const people = S.pessoas.map(p => `<div class="item"><div class="avatar">${esc(initials(p.nome))}</div><div class="grow"><b>${esc(p.nome)}</b><div class="small muted">${esc(p.tel || 'Sem telefone')}</div></div>${S.acertos.some(a => a.pessoa === p.id) ? btn('compartilhar', 'Compartilhar', 'btn-sm btn-ghost', `data-id="${p.id}"`) : ''}${btn('editar-pessoa', 'Editar', 'btn-sm btn-ghost', `data-id="${p.id}"`)}</div>`).join('');
+  return `<div class="head"><div><h1>Vínculos</h1><p>Cada local com sua cor e seus valores usuais de repasse.</p></div>${btn('novo-vinculo', icon('plus') + 'Novo vínculo', 'btn-primary')}</div>
+    ${cards ? `<div class="vgrid">${cards}</div>` : `<div class="panel">${emptyBox('Nenhum vínculo ainda', 'Hospital, UPA, clínica, cooperativa: cadastre quantos precisar.', btn('novo-vinculo', 'Cadastrar vínculo', 'btn-primary'))}</div>`}
+    ${painelLembretes()}
+    <div class="cols even" style="margin-top:22px">
+      <section class="panel"><div class="row between"><h2>Colegas</h2>${btn('nova-pessoa', 'Adicionar', 'btn-sm')}</div><div class="list">${people || emptyBox('Sem colegas', 'Eles são criados quando você registra um repasse ou troca.')}</div></section>
+      <section class="panel stack"><h2>Seus dados</h2><p class="small muted">${Store.mode === 'db' ? 'Ficam salvos na sua conta e são privados: quem abrir este link vê apenas os próprios dados.' : 'Ficam salvos só neste navegador. Baixe um backup de vez em quando.'}</p>
+        <div class="row">${btn('backup', icon('down') + 'Backup')}${btn('apagar-tudo', 'Apagar tudo', 'btn-ghost btn-danger')}</div></section>
+    </div>${infoApp()}`;
+}
+const VIEWS = {inicio: viewInicio, agenda: viewAgenda, repasses: viewRepasses, receber: viewReceber, vinculos: viewVinculos};
+
+/* ===== Folha de formulário e avisos ===== */
+const dlg = $('#sheet');
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3600); }
+function closeSheet() { if (dlg.open) dlg.close(); }
+function openSheet({title, body, submit, cls = 'btn-primary', onSubmit, mount, extra = ''}) {
+  dlg.innerHTML = `<form novalidate>
+    <div class="sheet-head"><h2 id="sheet-title" tabindex="-1" autofocus>${esc(title)}</h2><button type="button" class="icon-btn" data-close aria-label="Fechar">${icon('x')}</button></div>
+    <div class="sheet-body">${body}<p class="err" role="alert" hidden></p></div>
+    ${submit ? `<div class="sheet-foot">${extra}<button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn ${cls}">${esc(submit)}</button></div>` : ''}
+  </form>`;
+  const form = $('form', dlg);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!submit) return;
+    const r = onSubmit(form);
+    if (typeof r === 'string') { const p = $('.err', form); p.textContent = r; p.hidden = false; p.scrollIntoView({block:'nearest'}); }
+    else if (r !== false) closeSheet();
+  });
+  $$('[data-close]', form).forEach(b => b.addEventListener('click', closeSheet));
+  if (!dlg.open) dlg.showModal();
+  mount?.(form);
+  $('#sheet-title', form).focus({preventScroll: true});
+  $('.sheet-body', form).scrollTop = 0;
+}
+function confirmSheet(title, text, label, run, danger = true) {
+  openSheet({title, body: `<p>${esc(text)}</p>`, submit: label, cls: danger ? 'btn-danger solid' : 'btn-primary', onSubmit: run});
+}
+/* Aviso em janela por cima do formulário aberto (alert() não funciona aqui). */
+function popup(titulo, texto) {
+  const d = $('#alerta');
+  d.innerHTML = `<div class="alerta-corpo">${icon('alert')}<h3 id="alerta-t">${esc(titulo)}</h3><p id="alerta-m">${esc(texto)}</p><button type="button" class="btn btn-primary btn-block">Entendi</button></div>`;
+  const ok = $('button', d); ok.onclick = () => d.close();
+  if (!d.open) d.showModal();
+  ok.focus();
+}
+/* Choque de horário: mostra a janela e devolve o texto para o aviso dentro do formulário. */
+function avisoChoque(dia, q) { const m = msgChoque(dia, q); popup('Horário em choque', m); return m; }
+function avisoBloqueio(dia, b) { const m = msgBloqueio(dia, b); popup('Dia bloqueado', m); return m; }
+function commit(msg) { UI.desfazer = null; save(); render(); if (msg) toast(msg); }
+async function copyText(area) {
+  try { await navigator.clipboard.writeText(area.value); toast('Texto copiado'); }
+  catch (e) { area.focus(); area.select(); toast('Texto selecionado. Copie pelo menu do aparelho.'); }
+}
+
+/* ===== Peças de formulário ===== */
+const field = (label, name, input, hint = '') => `<div class="field"><label for="f-${name}">${label}</label>${input}${hint ? `<span class="hint">${hint}</span>` : ''}</div>`;
+const inp = (name, value = '', attrs = 'type="text"') => `<input id="f-${name}" name="${name}" value="${esc(value)}" ${attrs}>`;
+const moneyField = (label, name, value, hint) => field(label, name, inp(name, moneyInput(value), 'type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"'), hint);
+const select = (name, options, sel) => `<select id="f-${name}" name="${name}">${options.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(sel) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+const seg = (legend, name, options, sel, cls = '') => `<fieldset><legend class="legend">${legend}</legend><div class="seg ${cls}">${options.map(([v, html, aria]) => `<label ${aria ? `title="${esc(aria)}"` : ''}><input type="radio" name="${name}" id="f-${name}-${v}" value="${v}" ${v === sel ? 'checked' : ''} ${aria ? `aria-label="${esc(aria)}"` : ''}><span>${html}</span></label>`).join('')}</div></fieldset>`;
+const defaultVinc = () => (UI.filtro && (vinc(UI.filtro) || UI.filtro === 'avulso')) ? UI.filtro : S.vinculos[0]?.id || 'avulso';
+const vincById = id => vinc(id) || AVULSO;
+
+/* Local + turno + horário, com preenchimento automático. */
+function shiftFields(px, p) {
+  const vId = p ? (vinc(p.v) ? p.v : 'avulso') : defaultVinc(), v = vincById(vId);
+  const turno = p?.turno || 'SD', h = p || turnoHoras(turno, v);
+  return seg('Local', px + 'v', [...S.vinculos, AVULSO].map(x => [x.id, `<span class="dot v${x.cor}"></span>${esc(sigla(x))}`]), vId)
+    + seg('Qual plantão?', px + 'turno', Object.entries(TURNOS).map(([k, t]) => [k, esc(t.nome)]), turno)
+    + `<div class="two">${field('Entrada', px + 'ini', inp(px + 'ini', h.ini, 'type="time"'))}${field('Saída', px + 'fim', inp(px + 'fim', h.fim, 'type="time"'))}</div>`;
+}
+function wireShiftFields(form, px, after) {
+  const el = n => form.elements[px + n];
+  form.addEventListener('change', e => {
+    if (e.target.name !== px + 'v' && e.target.name !== px + 'turno') return;
+    const v = vincById(el('v').value), t = el('turno').value;
+    if (t !== 'OU' || e.target.name === px + 'turno') { const h = turnoHoras(t, v); el('ini').value = h.ini; el('fim').value = h.fim; }
+    after?.();
+  });
+}
+function readShift(form, px) {
+  const el = n => form.elements[px + n];
+  const o = {v: el('v').value === 'avulso' ? '' : el('v').value, turno: el('turno').value, ini: el('ini').value, fim: el('fim').value};
+  if (!isTime(o.ini) || !isTime(o.fim)) return 'Informe o horário de entrada e saída.';
+  return o;
+}
+function newShift(o, data, extra = {}) {
+  const p = {id: uid(), v: o.v, data, turno: o.turno, ini: o.ini, fim: o.fim, valor: 0, extra: false, obs: '', origem: '', ...extra};
+  S.plantoes.push(p); return p;
+}
+function personFields(current) {
+  return field('Colega', 'pessoa', inp('pessoa', current ? pessoa(current).nome : '', 'type="text" list="lista-pessoas" autocomplete="off" placeholder="Nome de quem combinou"') + `<datalist id="lista-pessoas">${S.pessoas.map(p => `<option value="${esc(p.nome)}">`).join('')}</datalist>`)
+    + field('WhatsApp (opcional)', 'tel', inp('tel', current ? pessoa(current).tel : '', 'type="tel" placeholder="(11) 90000-0000"'));
+}
+function readPerson(form) {
+  const nome = form.elements.pessoa.value.trim(), tel = form.elements.tel.value.trim();
+  if (!nome) return null;
+  let p = S.pessoas.find(x => x.nome.toLocaleLowerCase('pt-BR') === nome.toLocaleLowerCase('pt-BR'));
+  if (!p) { p = {id: uid(), nome, tel}; S.pessoas.push(p); }
+  else if (tel) p.tel = tel;
+  return p;
+}
+function wirePerson(form) {
+  form.elements.pessoa.addEventListener('change', () => { const p = S.pessoas.find(x => x.nome === form.elements.pessoa.value); if (p) form.elements.tel.value = p.tel; });
+}
+function myShiftOptions(selected) {
+  const t = today(), from = addDays(t, -60);
+  const l = S.plantoes.filter(p => p.id === selected || (!cedido(p) && p.data >= from));
+  const fut = l.filter(p => p.data >= t).sort(byTime), past = l.filter(p => p.data < t).sort(byTime).reverse();
+  return [...fut, ...past].map(p => [p.id, shiftText(p.id)]);
+}
+const conflictNote = dates => { const a = alertas().find(x => x.tipo === 'bad' && dates.includes(x.data)); return a ? '. Atenção: ' + a.texto.toLowerCase() : ''; };
+
+/* ===== Plantão ===== */
+function formPlantao(p, dia) {
+  const picked = new Set([dia || UI.dia]);
+  let mes = monthOf(dia || UI.dia);
+  openSheet({
+    title: p ? 'Editar plantão' : 'Novo plantão', submit: p ? 'Salvar plantão' : 'Lançar',
+    body: shiftFields('', p)
+      + (p ? field('Data', 'data', inp('data', p.data, 'type="date"'))
+           : `<fieldset><legend class="legend">Dias (toque em quantos quiser)</legend><div id="picker" class="stack"></div></fieldset>`)
+      + field('Observação (opcional)', 'obs', inp('obs', p?.obs || '', 'type="text" placeholder="Setor, cobertura, etc."')),
+    mount(form) {
+      wireShiftFields(form, '');
+      const box = $('#picker', form);
+      if (!box) return;
+      const draw = () => {
+        const first = mes + '-01', blanks = toDate(first).getDay();
+        box.innerHTML = `<div class="cal-bar" style="margin:0"><button type="button" class="icon-btn" data-pm="-1" aria-label="Mês anterior">${icon('left')}</button><h3 style="text-transform:capitalize">${monthName(mes)}</h3><button type="button" class="icon-btn" data-pm="1" aria-label="Próximo mês">${icon('right')}</button></div>
+          <div class="mini">${DOW.map(d => `<span>${d[0].toUpperCase()}</span>`).join('')}${'<span></span>'.repeat(blanks)}${Array.from({length: daysIn(mes)}, (_, i) => { const d = `${mes}-${pad(i + 1)}`; return `<button type="button" data-pick="${d}" aria-pressed="${picked.has(d)}" aria-label="${fmtLong(d)}" class="${S.plantoes.some(x => x.data === d) ? 'has' : ''}">${i + 1}</button>`; }).join('')}</div>
+          <span class="hint">${picked.size} dia(s) selecionado(s). O ponto indica que já há plantão.</span>`;
+      };
+      box.addEventListener('click', e => {
+        const m = e.target.closest('[data-pm]'), d = e.target.closest('[data-pick]');
+        if (m) { mes = addMonths(mes, +m.dataset.pm); draw(); $(`[data-pm="${m.dataset.pm}"]`, box).focus(); }
+        if (d) { const k = d.dataset.pick; picked.has(k) ? picked.delete(k) : picked.add(k); draw(); $(`[data-pick="${k}"]`, box).focus(); }
+      });
+      draw();
+    },
+    onSubmit(form) {
+      const o = readShift(form, ''); if (typeof o === 'string') return o;
+      o.obs = form.elements.obs.value.trim();
+      let dates;
+      if (p) { const data = form.elements.data.value; if (!isDate(data)) return 'Informe a data.'; dates = [data]; }
+      else { dates = [...picked].sort(); if (!dates.length) return 'Escolha pelo menos um dia.'; }
+      const aceitos = [];
+      for (const d of dates) {
+        const cand = {data: d, ini: o.ini, fim: o.fim, turno: o.turno, v: o.v};
+        const bl = (!p || p.data !== d) && bloqueio(cand); if (bl) return avisoBloqueio(d, bl);
+        const c = choque(cand, p ? new Set([p.id]) : null, aceitos);
+        if (c) return avisoChoque(d, c);
+        aceitos.push({data: d, ini: o.ini, fim: o.fim, turno: o.turno, v: o.v});
+      }
+      if (p) Object.assign(plantao(p.id) || {}, o, {data: dates[0]});
+      else dates.forEach(d => newShift(o, d, {obs: o.obs}));
+      UI.dia = dates[0]; UI.mes = monthOf(dates[0]); reindex();
+      commit((p ? 'Plantão salvo' : dates.length > 1 ? `${dates.length} plantões lançados` : 'Plantão lançado') + conflictNote(dates));
+    }
+  });
+}
+
+/* ===== Escala: escolher o plantão e marcar no calendário ===== */
+const PADROES = [['2','12x36 (dia sim, dia não)'],['3','12x60 ou 24x48 (a cada 3 dias)'],['4','24x72 (a cada 4 dias)'],['sem','Dias fixos da semana'],['n','A cada quantos dias eu escolher']];
+function formEscala(vId) {
+  const t = today(), marks = new Map(), tocado = {de: false, ate: false};
+  let mes = route() === 'agenda' ? UI.mes : monthOf(t);
+  const fimDe = d => `${monthOf(d)}-${pad(daysIn(monthOf(d)))}`;
+  const inicioDe = m => m === monthOf(t) ? t : m + '-01';
+  const keep = UI.filtro; if (vId) UI.filtro = vId;
+  const fields = shiftFields('', null); UI.filtro = keep;
+  const chave = (d, o) => [d, o.v, o.turno, o.ini, o.fim].join('|');
+  const jaTem = (d, o) => S.plantoes.some(p => p.data === d && (p.v === o.v || (!vinc(p.v) && !o.v)) && p.turno === o.turno && p.ini === o.ini);
+  const rotulo = o => `${codOf(o)} ${sigla(vincById(o.v))}`;
+  openSheet({
+    title: 'Gerar escala', submit: 'Salvar escala',
+    body: `<p class="muted">Escolha o plantão e toque nos dias do calendário. Para outro turno ou local, troque a escolha e continue marcando.</p>`
+      + fields
+      + `<fieldset><legend class="legend">Marque os dias</legend><div id="cal-escala" class="stack"></div><p class="hint" id="aviso-escala" role="status"></p></fieldset>`
+      + `<details class="box"><summary>Preencher um padrão automaticamente (12x36, 24x72…)</summary><div class="stack">
+          ${field('Padrão', 'padrao', select('padrao', PADROES, '2'))}
+          <fieldset id="wd-box"><legend class="legend">Dias da semana</legend><div class="seg">${DOW.map((d, i) => `<label><input type="checkbox" name="wd" id="f-wd${i}" value="${i}"><span>${d}</span></label>`).join('')}</div></fieldset>
+          <div id="n-box">${field('Repetir a cada (dias)', 'n', inp('n', '5', 'type="number" min="1" max="60" inputmode="numeric"'))}</div>
+          <div class="two">${field('Primeiro plantão', 'de', inp('de', inicioDe(mes), 'type="date"'))}${field('Até', 'ate', inp('ate', fimDe(mes + '-01'), 'type="date"'))}</div>
+          <button type="button" class="btn" id="aplicar">Marcar no calendário</button></div></details>`
+      + `<div class="alert" id="resumo-escala" aria-live="polite"></div>`,
+    mount(form) {
+      const box = $('#cal-escala', form), aviso = $('#aviso-escala', form);
+      const atual = () => readShift(form, '');
+      const draw = () => {
+        const first = mes + '-01', blanks = toDate(first).getDay(), lista = [...marks.values()];
+        const dias = Array.from({length: daysIn(mes)}, (_, i) => {
+          const d = `${mes}-${pad(i + 1)}`;
+          const novos = lista.filter(m => m.data === d), antigos = S.plantoes.filter(p => p.data === d);
+          const desc = [...novos.map(m => 'marcado ' + rotulo(m)), ...antigos.map(p => 'já lançado ' + rotulo(p))].join(', ');
+          return `<button type="button" data-dm="${d}" aria-pressed="${novos.length > 0}" aria-label="${esc(fmtLong(d) + (desc ? ': ' + desc : ''))}" class="${d === t ? 'hoje' : ''}"><b>${i + 1}</b>${antigos.slice(0, 2).map(p => `<span class="chip ja v${vOf(p).cor}">${esc(codOf(p))}</span>`).join('')}${novos.map(m => `<span class="chip v${vincById(m.v).cor}">${esc(codOf(m))}</span>`).join('')}</button>`;
+        }).join('');
+        box.innerHTML = `<div class="cal-bar" style="margin:0"><button type="button" class="icon-btn" data-em="-1" aria-label="Mês anterior">${icon('left')}</button><h3 style="text-transform:capitalize">${monthName(mes)}</h3><button type="button" class="icon-btn" data-em="1" aria-label="Próximo mês">${icon('right')}</button></div>
+          <div class="escala">${DOW.map(d => `<span class="dsem">${d[0].toUpperCase()}</span>`).join('')}${'<span></span>'.repeat(blanks)}${dias}</div>
+          <span class="hint">Cor cheia: marcado agora. Contorno: já está na sua agenda.</span>`;
+        const grupos = {};
+        lista.forEach(m => { const k = `${rotulo(m)} (${m.ini} às ${m.fim})`; (grupos[k] || (grupos[k] = [])).push(m.data); });
+        $('#resumo-escala', form).innerHTML = lista.length
+          ? `<div class="stack" style="gap:6px"><b>${lista.length} plantão(ões) marcado(s)</b>${Object.entries(grupos).map(([k, ds]) => `<span>${esc(k)}: ${ds.sort().map(fmtDM).join(', ')}</span>`).join('')}<div><button type="button" class="btn btn-sm" id="limpar">Limpar marcações</button></div></div>`
+          : '<span>Nenhum dia marcado ainda.</span>';
+        $('[type="submit"]', form).textContent = lista.length ? `Salvar ${lista.length} plantão(ões)` : 'Salvar escala';
+      };
+      box.addEventListener('click', e => {
+        const nav = e.target.closest('[data-em]'), dia = e.target.closest('[data-dm]');
+        if (nav) {
+          mes = addMonths(mes, +nav.dataset.em);
+          if (!tocado.de) form.elements.de.value = inicioDe(mes);
+          if (!tocado.ate) form.elements.ate.value = fimDe(form.elements.de.value || mes + '-01');
+          aviso.textContent = ''; draw(); $(`[data-em="${nav.dataset.em}"]`, box).focus({preventScroll: true});
+        }
+        if (dia) {
+          const o = atual(), d = dia.dataset.dm; let q, bl;
+          if (typeof o === 'string') { aviso.textContent = o; return; }
+          const k = chave(d, o);
+          if (marks.has(k)) { marks.delete(k); aviso.textContent = `${fmtDM(d)}: ${rotulo(o)} desmarcado.`; }
+          else if (jaTem(d, o)) aviso.textContent = `${fmtDM(d)} já tem ${rotulo(o)} na agenda.`;
+          else if ((bl = bloqueio({...o, data: d}))) aviso.textContent = avisoBloqueio(d, bl);
+          else if ((q = choque({...o, data: d}, null, [...marks.values()]))) aviso.textContent = avisoChoque(d, q);
+          else {
+            marks.set(k, {...o, data: d}); aviso.textContent = `${fmtDM(d)}: ${rotulo(o)} marcado.`;
+            form.elements.de.value = d; tocado.de = true;
+            if (!tocado.ate) form.elements.ate.value = fimDe(d);
+          }
+          draw(); $(`[data-dm="${d}"]`, box).focus({preventScroll: true});
+        }
+      });
+      $('#resumo-escala', form).addEventListener('click', e => { if (e.target.closest('#limpar')) { marks.clear(); aviso.textContent = 'Marcações limpas.'; draw(); } });
+      const campos = () => { const v = form.elements.padrao.value; $('#wd-box', form).hidden = v !== 'sem'; $('#n-box', form).hidden = v !== 'n'; };
+      form.elements.padrao.addEventListener('change', campos); campos();
+      form.elements.de.addEventListener('change', () => { tocado.de = true; if (!tocado.ate && isDate(form.elements.de.value)) form.elements.ate.value = fimDe(form.elements.de.value); });
+      form.elements.ate.addEventListener('change', () => tocado.ate = true);
+      $('#aplicar', form).addEventListener('click', () => {
+        const o = atual(), de = form.elements.de.value, ate = form.elements.ate.value, padrao = form.elements.padrao.value;
+        if (typeof o === 'string') { aviso.textContent = o; return; }
+        const wd = $$('[name="wd"]:checked', form).map(x => +x.value), passo = padrao === 'n' ? parseInt(form.elements.n.value, 10) : +padrao;
+        let novos = 0, pulados = 0, bloq = 0;
+        if (isDate(de) && isDate(ate) && ate >= de && diffDays(de, ate) <= 400)
+          for (let d = de, i = 0; d <= ate; d = addDays(d, 1), i++)
+            if ((padrao === 'sem' ? wd.includes(toDate(d).getDay()) : passo >= 1 && i % passo === 0) && !jaTem(d, o) && !marks.has(chave(d, o))) {
+              if (bloqueio({...o, data: d})) bloq++;
+              else if (choque({...o, data: d}, null, [...marks.values()])) pulados++;
+              else { marks.set(chave(d, o), {...o, data: d}); novos++; }
+            }
+        const partes = [];
+        if (pulados) partes.push(`${pulados} dia(s) por choque de horário com outro plantão`);
+        if (bloq) partes.push(`${bloq} dia(s) bloqueado(s)`);
+        const nota = partes.length ? ` Ficaram de fora: ${partes.join(' e ')}.` : '';
+        aviso.textContent = novos ? `${novos} dia(s) marcado(s).${nota} Toque em um dia para desmarcar.` : (nota.trim() || 'Nenhum dia novo. Confira as datas, o padrão e os dias da semana.');
+        if (novos) { mes = monthOf(de); form.elements.de.value = de; }
+        draw(); aviso.scrollIntoView({block: 'nearest'});
+        if (partes.length) popup('Dias que ficaram de fora', `Não foram marcados: ${partes.join(' e ')}.`);
+      });
+      wireShiftFields(form, '');
+      draw();
+    },
+    onSubmit() {
+      if (!marks.size) return 'Marque pelo menos um dia no calendário.';
+      const lista = [...marks.values()].filter(m => !jaTem(m.data, m)).sort((a, b) => a.data.localeCompare(b.data));
+      if (!lista.length) return 'Esses plantões já estão na agenda.';
+      const ok = [];
+      for (const m of lista) { const bl = bloqueio(m); if (bl) return avisoBloqueio(m.data, bl); const c = choque(m, null, ok); if (c) return avisoChoque(m.data, c); ok.push(m); }
+      lista.forEach(({data, ...o}) => newShift(o, data));
+      UI.mes = monthOf(lista[0].data); UI.dia = lista[0].data; reindex();
+      commit(`${lista.length} plantão(ões) salvos na agenda` + conflictNote(lista.map(m => m.data)));
+      if (route() !== 'agenda') location.hash = 'agenda';
+    }
+  });
+}
+
+/* ===== Repasse ===== */
+const EXPLICA = {
+  'passei-entre':'Você paga o valor combinado ao colega. Entra no que você deve.',
+  'passei-direto':'O local paga direto ao colega. Não há dinheiro entre vocês.',
+  'peguei-entre':'O colega paga o valor combinado a você. Entra no que você tem a receber.',
+  'peguei-direto':'O local paga direto a você. Não há dinheiro entre vocês.'
+};
+function formRepasse({dir = 'passei', plantaoId = '', a = null} = {}) {
+  const orig = plantaoId ? plantao(plantaoId) : null;
+  const opts = a ? [] : myShiftOptions(plantaoId);
+  const first = plantaoId || opts[0]?.[0] || '__novo';
+  const defVal = (orig ? vincById(orig.v).valores[orig.turno] : vincById(defaultVinc()).valores.SD) || 0;
+  openSheet({
+    title: a ? 'Editar repasse' : 'Registrar repasse', submit: a ? 'Salvar repasse' : 'Registrar',
+    body: (a ? `<p><b>${a.dir === 'passei' ? 'Você passou' : 'Você pegou'}:</b> ${esc(shiftText(a.plantao))}</p>`
+      : seg('O que aconteceu?', 'dir', [['passei', 'Passei meu plantão'], ['peguei', 'Peguei de um colega']], dir)
+        + `<div id="qual">${field('Qual plantão você passou?', 'qual', select('qual', [...opts, ['__novo', 'Outro plantão (informar abaixo)']], first))}</div>`
+        + `<fieldset class="box" id="novo-turno"><legend class="legend">Plantão</legend>${shiftFields('s_', null)}${field('Data', 's_data', inp('s_data', UI.dia, 'type="date"'))}</fieldset>`)
+      + personFields(a?.pessoa)
+      + seg('Como o dinheiro anda?', 'pagador', [['entre', 'Acerto entre nós'], ['direto', 'Local paga direto']], a?.pagador || 'entre')
+      + `<p class="hint" id="explica"></p>`
+      + `<div id="val-box">${moneyField('Valor do repasse', 'valor', a ? a.valor : defVal)}</div>`
+      + `<div id="entre" class="stack">${field('Data combinada para o pagamento (opcional)', 'venc', inp('venc', a?.venc || '', 'type="date"'))}${a ? '' : '<label class="check"><input type="checkbox" name="pago" id="f-pago">Já foi pago</label>'}</div>`
+      + field('Observação (opcional)', 'obs', inp('obs', a?.obs || '')),
+    mount(form) {
+      let touched = !!a;
+      form.elements.valor.addEventListener('input', () => touched = true);
+      const upd = () => {
+        const d = a ? a.dir : form.elements.dir.value, pg = form.elements.pagador.value;
+        $('#explica', form).textContent = EXPLICA[`${d}-${pg}`];
+        $('#entre', form).hidden = $('#val-box', form).hidden = pg !== 'entre';
+        if (a) return;
+        const novo = d === 'peguei' || form.elements.qual.value === '__novo';
+        $('#qual', form).hidden = d !== 'passei'; $('#novo-turno', form).hidden = !novo;
+        if (!touched) {
+          const p = !novo && plantao(form.elements.qual.value);
+          const val = p ? vincById(p.v).valores[p.turno] : vincById(form.elements.s_v.value).valores[form.elements.s_turno.value];
+          form.elements.valor.value = moneyInput(val);
+        }
+      };
+      if (!a) wireShiftFields(form, 's_');
+      wirePerson(form); form.addEventListener('change', upd); upd();
+    },
+    onSubmit(form) {
+      const pagador = form.elements.pagador.value, venc = form.elements.venc.value;
+      const valor = pagador === 'entre' ? parseMoney(form.elements.valor.value) : 0;
+      if (Number.isNaN(valor) || (pagador === 'entre' && !valor)) return 'Informe o valor do repasse, como 350,00.';
+      if (!form.elements.pessoa.value.trim()) return 'Informe o nome do colega.';
+      const d = a ? a.dir : form.elements.dir.value;
+      let shift = null, novo = null;
+      if (!a) {
+        if (d === 'passei' && form.elements.qual.value !== '__novo') shift = plantao(form.elements.qual.value);
+        if (!shift) {
+          novo = readShift(form, 's_'); if (typeof novo === 'string') return novo;
+          novo.data = form.elements.s_data.value; if (!isDate(novo.data)) return 'Informe a data do plantão.';
+          if (d === 'peguei') { const bl = bloqueio(novo); if (bl) return avisoBloqueio(novo.data, bl); const c = choque(novo); if (c) return avisoChoque(novo.data, c); }
+        } else if (cedido(shift)) return 'Esse plantão já foi passado ou trocado.';
+      } else if (pagador === 'entre' && valor < divida(a).pago) return `Já há ${money(divida(a).pago)} pagos. O valor não pode ser menor.`;
+      const antes = JSON.stringify(S), person = readPerson(form);
+      if (a) {
+        const x = S.acertos.find(i => i.id === a.id); if (!x) return 'Este repasse não existe mais.';
+        Object.assign(x, {pessoa: person.id, valor, pagador, venc: pagador === 'entre' ? venc : '', obs: form.elements.obs.value.trim()});
+        if (pagador === 'direto') x.pags = [];
+      } else {
+        const id = uid();
+        if (!shift) {
+          shift = newShift(novo, novo.data, {origem: d === 'peguei' ? id : ''});
+        }
+        const pago = pagador === 'entre' && form.elements.pago.checked;
+        S.acertos.push({id, tipo: 'repasse', dir: d, pessoa: person.id, plantao: shift.id, valor, pagador, venc: pagador === 'entre' ? venc : '', pags: pago ? [{data: today(), valor}] : [], obs: form.elements.obs.value.trim(), criado: today()});
+      }
+      reindex(); commit(a ? 'Repasse salvo' : 'Repasse registrado' + conflictNote([shift.data]));
+      if (!a) oferecerDesfazer(antes, 'Repasse registrado.', 'Desfazer repasse', 'Repasse desfeito');
+    }
+  });
+}
+
+/* ===== Troca: vários plantões de cada lado (ex.: 1 de 24h por 2 de 12h) ===== */
+function formTroca({plantaoId = '', a = null} = {}) {
+  const jaMeus = a?.meus || [], jaFacos = a?.facos || [];
+  const opcoes = myShiftOptions(plantaoId).filter(([i]) => !jaMeus.includes(i) && !(a && plantao(i).origem === a.id));
+  let n = 0;
+  const locais = [...S.vinculos, AVULSO].map(x => [x.id, sigla(x)]);
+  const linhaHtml = f => { const k = ++n; return `<div class="troca-linha" data-row>
+      <div class="two"><div class="field"><label for="r${k}-v">Local</label>${select('r' + k + '-v', locais, f.v).replace('<select ', '<select data-f="v" ')}</div>
+      <div class="field"><label for="r${k}-turno">Plantão</label>${select('r' + k + '-turno', Object.entries(TURNOS).map(([c, t]) => [c, t.nome]), f.turno).replace('<select ', '<select data-f="turno" ')}</div></div>
+      <div class="three"><div class="field"><label for="r${k}-data">Data</label><input id="r${k}-data" data-f="data" type="date" value="${esc(f.data || '')}"></div>
+      <div class="field"><label for="r${k}-ini">Entrada</label><input id="r${k}-ini" data-f="ini" type="time" value="${esc(f.ini)}"></div>
+      <div class="field"><label for="r${k}-fim">Saída</label><input id="r${k}-fim" data-f="fim" type="time" value="${esc(f.fim)}"></div></div>
+      <div><button type="button" class="btn btn-sm btn-ghost btn-danger" data-rm>Remover este plantão</button></div></div>`; };
+  const padrao = (turno, p) => {
+    const v = vincById(p ? (vinc(p.v) ? p.v : 'avulso') : defaultVinc()), h = p && turno === p.turno ? p : turnoHoras(turno, v);
+    return {v: v.id, turno, ini: h.ini, fim: h.fim, data: ''};
+  };
+  openSheet({
+    title: a ? 'Troca de plantão' : 'Nova troca', submit: 'Salvar troca',
+    body: personFields(a?.pessoa)
+      + `<fieldset class="box"><legend class="legend">Meus plantões que o colega vai fazer</legend>`
+      + (jaMeus.length ? `<p>${esc(listaTexto(jaMeus))}</p>` : '')
+      + (opcoes.length ? `<span class="hint">${jaMeus.length ? 'Adicionar outros:' : 'Marque um ou mais. Sem marcar, fica a combinar.'}</span><div class="checks">${opcoes.map(([i, t]) => `<label class="check"><input type="checkbox" name="meu" id="f-meu-${i}" value="${i}" ${i === plantaoId ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div>` : (jaMeus.length ? '' : '<p class="muted">Você não tem plantões próximos para trocar. Fica a combinar.</p>'))
+      + `</fieldset>`
+      + `<fieldset class="box"><legend class="legend">Plantões do colega que eu vou fazer</legend>`
+      + (jaFacos.length ? `<p>${esc(listaTexto(jaFacos))}</p>` : '')
+      + `<div id="linhas" class="stack"></div><p class="muted" id="sem-linhas">Nenhum informado: fica a combinar.</p>`
+      + `<div class="row"><button type="button" class="btn btn-sm" id="add-linha">${icon('plus')}Adicionar plantão</button></div>`
+      + `<div class="row"><span class="hint">Atalhos:</span><button type="button" class="btn btn-sm" id="p12">2 de 12h</button><button type="button" class="btn btn-sm" id="p24">1 de 24h</button></div></fieldset>`
+      + `<p class="alert" id="balanco" aria-live="polite"></p>`
+      + `<div class="two">${field('Diferença em dinheiro', 'lado', select('lado', [['0', 'Sem dinheiro'], ['1', 'Colega me paga'], ['-1', 'Eu pago']], a?.dif ? Math.sign(a.dif) : 0))}${moneyField('Valor', 'dif', Math.abs(a?.dif || 0))}</div>`
+      + field('Observação (opcional)', 'obs', inp('obs', a?.obs || '')),
+    mount(form) {
+      wirePerson(form);
+      const box = $('#linhas', form);
+      const linhas = () => $$('[data-row]', box);
+      const lerLinha = row => { const g = k => $(`[data-f="${k}"]`, row).value; return {v: g('v') === 'avulso' ? '' : g('v'), turno: g('turno'), ini: g('ini'), fim: g('fim'), data: g('data')}; };
+      const sync = () => {
+        $('#sem-linhas', form).hidden = linhas().length > 0 || jaFacos.length > 0;
+        const marcados = $$('[name="meu"]:checked', form).map(x => x.value);
+        const m = horasDe([...jaMeus, ...marcados]);
+        const f = horasDe(jaFacos) + linhas().reduce((t, r) => { const o = lerLinha(r); return t + (isTime(o.ini) && isTime(o.fim) ? duracao(o) : 0); }, 0);
+        const b = $('#balanco', form), qm = jaMeus.length + marcados.length, qf = jaFacos.length + linhas().length;
+        b.hidden = !m && !f;
+        b.textContent = `Você passa ${nPlantoes(qm || 0).replace(/^0 plantões$/, 'nenhum plantão')} (${fmtH(m)}) e faz ${qf ? nPlantoes(qf) : 'nenhum plantão'} (${fmtH(f)}).${m && f && m !== f ? ' As horas são diferentes: confira se é isso mesmo.' : ''}`;
+      };
+      const add = f => { box.insertAdjacentHTML('beforeend', linhaHtml(f)); sync(); return linhas().at(-1); };
+      const padraoLinha = turno => padrao(turno, plantao(jaMeus[0] || $$('[name="meu"]:checked', form)[0]?.value));
+      if (a && jaMeus.length && !jaFacos.length) add(padraoLinha(plantao(jaMeus[0])?.turno || 'SD'));
+      form.addEventListener('click', e => {
+        if (e.target.closest('#add-linha')) $('[data-f="data"]', add(padraoLinha(linhas().length ? lerLinha(linhas().at(-1)).turno : 'SD'))).focus();
+        if (e.target.closest('#p12')) { box.innerHTML = ''; add(padraoLinha('SD')); add(padraoLinha('SD')); }
+        if (e.target.closest('#p24')) { box.innerHTML = ''; add(padraoLinha('P24')); }
+        const rm = e.target.closest('[data-rm]'); if (rm) { rm.closest('[data-row]').remove(); sync(); }
+      });
+      form.addEventListener('change', e => {
+        const row = e.target.closest('[data-row]');
+        if (row && (e.target.dataset.f === 'v' || e.target.dataset.f === 'turno')) {
+          const o = lerLinha(row), v = vincById(o.v || 'avulso');
+          if (o.turno !== 'OU' || e.target.dataset.f === 'turno') { const h = turnoHoras(o.turno, v); $('[data-f="ini"]', row).value = h.ini; $('[data-f="fim"]', row).value = h.fim; }
+        }
+        sync();
+      });
+      form.addEventListener('input', sync); sync();
+    },
+    onSubmit(form) {
+      if (!form.elements.pessoa.value.trim()) return 'Informe o nome do colega.';
+      const novosMeus = $$('[name="meu"]:checked', form).map(x => x.value);
+      for (const i of novosMeus) { const p = plantao(i); if (!p) return 'Um dos plantões escolhidos não existe mais.'; if (cedido(p)) return `${shiftText(i)} já foi passado ou trocado.`; }
+      const novos = [];
+      for (const row of $$('[data-row]', form)) {
+        const g = k => $(`[data-f="${k}"]`, row).value, o = {v: g('v') === 'avulso' ? '' : g('v'), turno: g('turno'), ini: g('ini'), fim: g('fim'), data: g('data')};
+        if (!isTime(o.ini) || !isTime(o.fim)) return 'Informe entrada e saída de cada plantão que você vai fazer.';
+        if (!isDate(o.data)) return 'Informe a data de cada plantão que você vai fazer, ou remova a linha.';
+        novos.push(o);
+      }
+      const sairao = new Set(novosMeus), aceitos = [];
+      for (const o of novos) { const bl = bloqueio(o); if (bl) return avisoBloqueio(o.data, bl); const c = choque(o, sairao, aceitos); if (c) return avisoChoque(o.data, c); aceitos.push(o); }
+      if (!jaMeus.length && !jaFacos.length && !novosMeus.length && !novos.length) return 'Informe pelo menos um plantão. O outro lado pode ficar a combinar.';
+      const lado = +form.elements.lado.value, v = parseMoney(form.elements.dif.value);
+      if (lado && !(v > 0)) return 'Informe o valor da diferença.';
+      if (a && divida(a).pago > (lado ? v : 0)) return 'Já há pagamentos registrados. Desfaça-os antes de reduzir a diferença.';
+      const antes = JSON.stringify(S), person = readPerson(form), id = a?.id || uid();
+      let x = S.acertos.find(i => i.id === id);
+      if (!x) { x = {id, tipo: 'troca', meus: [], facos: [], pags: [], venc: '', baixa: false, criado: today()}; S.acertos.push(x); }
+      x.meus = [...x.meus, ...novosMeus];
+      Object.assign(x, {pessoa: person.id, dif: lado * (lado ? v : 0), obs: form.elements.obs.value.trim()});
+      if (novos.length) { novos.forEach(({data, ...o}) => x.facos.push(newShift(o, data, {origem: id}).id)); x.baixa = false; }
+      reindex(); commit('Troca salva' + (novos.length ? conflictNote(novos.map(o => o.data)) : ''));
+      if (!a) oferecerDesfazer(antes, 'Troca registrada.', 'Desfazer troca', 'Troca desfeita');
+    }
+  });
+}
+
+/* ===== Pagamentos ===== */
+function formPagar(a) {
+  const d = divida(a), rec = d.lado === 'receber', nome = pessoa(a.pessoa).nome;
+  openSheet({
+    title: rec ? `Recebimento de ${nome}` : `Pagamento para ${nome}`, submit: 'Registrar',
+    body: `<p class="muted">Em aberto: <b>${money(d.aberto)}</b>. Para pagamento parcial, diminua o valor.</p>${moneyField(rec ? 'Valor recebido' : 'Valor pago', 'valor', d.aberto)}${field('Data', 'data', inp('data', today(), 'type="date"'))}`,
+    onSubmit(form) {
+      const valor = parseMoney(form.elements.valor.value), data = form.elements.data.value, x = S.acertos.find(i => i.id === a.id);
+      if (!x) return 'Este registro não existe mais.';
+      if (!(valor > 0) || valor > divida(x).aberto) return `Informe um valor entre 0,01 e ${money(divida(x).aberto)}.`;
+      if (!isDate(data)) return 'Informe a data.';
+      x.pags.push({data, valor}); commit(divida(x).aberto ? 'Pagamento parcial registrado' : 'Acerto quitado');
+    }
+  });
+}
+const grupo = pid => saldos().find(g => g.p.id === pid);
+function compensar(pid) {
+  const g = grupo(pid); if (!g) return;
+  const valor = Math.min(g.aReceber, g.aPagar);
+  confirmSheet('Compensar valores', `Abater ${money(valor)} do que ${g.p.nome} te deve e do que você deve. Sobra apenas a diferença.`, 'Compensar', () => {
+    for (const lado of ['receber', 'pagar']) {
+      let resto = valor;
+      for (const a of (grupo(pid)?.[lado] || [])) {
+        const v = Math.min(resto, divida(a).aberto);
+        if (v > 0) { a.pags.push({data: today(), valor: cents(v), comp: true}); resto = cents(resto - v); }
+      }
+    }
+    commit('Valores compensados');
+  }, false);
+}
+function quitar(pid) {
+  const g = grupo(pid); if (!g) return;
+  confirmSheet('Quitar tudo', `Marcar como pagos hoje: ${money(g.aReceber)} que ${g.p.nome} te deve e ${money(g.aPagar)} que você deve.`, 'Quitar', () => {
+    const h = grupo(pid); if (h) [...h.receber, ...h.pagar].forEach(a => a.pags.push({data: today(), valor: divida(a).aberto}));
+    commit('Acertos quitados');
+  }, false);
+}
+function cobrar(pid) {
+  const g = grupo(pid); if (!g) return;
+  const nome = g.p.nome.replace(/\(.*?\)/g, '').trim().split(' ')[0];
+  const linha = a => `• ${textoAcerto(a)}: ${money(divida(a).aberto)}`;
+  const parts = [`Oi, ${nome}! Tudo bem? Passando para alinhar nossos plantões.`];
+  if (g.receber.length) parts.push('', 'Em aberto comigo:', ...g.receber.map(linha), `Total: ${money(g.aReceber)}`);
+  if (g.pagar.length) parts.push('', 'O que eu te devo:', ...g.pagar.map(linha), `Total: ${money(g.aPagar)}`);
+  if (g.receber.length && g.pagar.length) { const n = cents(g.aReceber - g.aPagar); parts.push('', n === 0 ? 'Uma coisa compensa a outra.' : n > 0 ? `Descontando, falta você me passar ${money(n)}.` : `Descontando, eu te passo ${money(-n)}.`); }
+  if (g.medeve.length) parts.push('', 'Plantões para devolver para mim:', ...g.medeve.map(a => `• pelo de ${listaTexto(a.facos)}`), 'Qual data fica boa para você?');
+  const num = numeroWhats(g.p.tel);
+  openSheet({
+    title: `Mensagem para ${g.p.nome}`,
+    body: `${field('Edite se quiser', 'msg', `<textarea id="f-msg" name="msg" rows="11">${esc(parts.join('\n'))}</textarea>`)}
+      <div class="row"><button type="button" class="btn btn-primary" id="copiar">Copiar mensagem</button><a class="btn" id="zap" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a></div>`,
+    mount(form) {
+      const t = form.elements.msg, a = $('#zap', form);
+      const upd = () => a.href = `https://wa.me/${num}?text=${encodeURIComponent(t.value)}`;
+      t.addEventListener('input', upd); upd();
+      $('#copiar', form).addEventListener('click', () => copyText(t));
+    }
+  });
+}
+
+/* ===== Compartilhar trocas e repasses com um colega ===== */
+const numeroWhats = tel => { const t = String(tel || '').replace(/\D/g, ''); return t.length === 10 || t.length === 11 ? '55' + t : t; };
+const primeiroNome = n => n.replace(/\(.*?\)/g, '').trim().split(' ')[0] || 'colega';
+const nomeTurno = p => p.turno === 'OU' ? fmtH(duracao(p)) : TURNOS[p.turno].nome;
+const plantaoMsg = id => { const p = plantao(id); return p ? `• ${fmtDow(p.data)}: ${nomeTurno(p)} em ${vOf(p).nome}, ${faixa(p)}` : ''; };
+/* Um registro vira um bloco de texto escrito do seu ponto de vista ("eu", "você" = o colega). */
+function blocoAcerto(a, valores) {
+  const d = divida(a), out = [];
+  const lista = (titulo, ids, vazio) => { const l = ids.filter(plantao); out.push(l.length ? titulo : `${titulo} ${vazio}`); l.forEach(i => out.push(plantaoMsg(i))); };
+  if (a.tipo === 'troca') {
+    out.push('TROCA');
+    lista('Você faz o meu plantão:', a.meus, 'a combinar');
+    lista('Eu faço o seu plantão:', a.facos, 'a combinar');
+    const pd = plantaoDevido(a);
+    out.push(pd === 'devo' ? `Pendente: eu te devo ${nPlantoes(a.meus.length)}.` : pd === 'medeve' ? `Pendente: você me deve ${nPlantoes(a.facos.length)}.` : a.baixa ? 'Devolução combinada.' : 'Troca fechada.');
+  } else if (a.dir === 'passei') {
+    out.push('REPASSE'); lista('Passei para você:', [a.plantao], '');
+  } else {
+    out.push('REPASSE'); lista('Peguei de você:', [a.plantao], '');
+  }
+  if (valores && a.tipo === 'repasse' && a.pagador === 'direto') out.push(a.dir === 'passei' ? 'O local paga direto a você.' : 'O local me paga direto.');
+  if (valores && d.total) {
+    const quem = d.lado === 'receber' ? 'você me passa' : 'eu te passo';
+    out.push(`${a.tipo === 'troca' ? 'Diferença' : 'Valor'}: ${quem} ${money(d.total)}${d.pago ? ` (já pago ${money(d.pago)}${d.aberto ? `, falta ${money(d.aberto)}` : ', quitado'})` : ''}.`);
+  }
+  if (a.obs) out.push(`Obs.: ${a.obs}`);
+  return out;
+}
+function textoCompartilhar(pid, {escopo = 'futuros', valores = true, so = null} = {}) {
+  const p = pessoa(pid), hoje = today();
+  let list = so ? [so] : S.acertos.filter(a => a.pessoa === pid);
+  if (!so) list = list.filter(a => escopo === 'todos' || aberto(a) || (escopo === 'futuros' && idsDoAcerto(a).some(i => (plantao(i)?.data || '') >= hoje)));
+  list.sort((x, y) => dataAcerto(x).localeCompare(dataAcerto(y)));
+  if (!list.length) return '';
+  const linhas = [`Oi, ${primeiroNome(p.nome)}! ${so ? 'Confere a nossa combinação de plantão:' : 'Resumo do que combinamos de trocas e repasses de plantão:'}`];
+  list.forEach(a => linhas.push('', ...blocoAcerto(a, valores)));
+  const g = so ? null : grupo(pid);
+  if (valores && g && (g.aReceber || g.aPagar)) {
+    const n = cents(g.aReceber - g.aPagar);
+    linhas.push('', n > 0 ? `No total, em aberto: você me passa ${money(n)}.` : n < 0 ? `No total, em aberto: eu te passo ${money(-n)}.` : 'Os valores em aberto se compensam.');
+  }
+  linhas.push('', 'Confere se está igual aí? Se algo estiver diferente, me avisa.');
+  return linhas.join('\n');
+}
+function compartilhar(pid, so = null) {
+  const p = pessoa(pid), num = numeroWhats(p.tel), app = !!window.AndroidBridge?.compartilhar;
+  openSheet({
+    title: `Compartilhar com ${p.nome}`,
+    body: (so ? '' : seg('O que incluir', 'escopo', [['futuros', 'Daqui para frente'], ['abertos', 'Só pendências'], ['todos', 'Tudo']], 'futuros'))
+      + '<label class="check"><input type="checkbox" name="valores" checked>Incluir valores (R$)</label>'
+      + field('Mensagem (edite se quiser)', 'msg', '<textarea id="f-msg" name="msg" rows="12" placeholder="Nada a compartilhar neste filtro."></textarea>')
+      + `<div class="row"><button type="button" class="btn btn-primary" id="copiar">Copiar mensagem</button><a class="btn" id="zap" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>${app ? '<button type="button" class="btn" id="enviar">Compartilhar…</button>' : ''}</div>`
+      + '<p class="hint">Só o texto vai para o colega; ele não recebe acesso ao seu app.</p>',
+    mount(form) {
+      const f = form.elements, t = f.msg, zap = $('#zap', form);
+      const gera = () => { t.value = textoCompartilhar(pid, {escopo: f.escopo?.value || 'futuros', valores: f.valores.checked, so}); upd(); };
+      const upd = () => zap.href = `https://wa.me/${num}?text=${encodeURIComponent(t.value)}`;
+      $$('input[name="escopo"], input[name="valores"]', form).forEach(i => i.addEventListener('change', gera));
+      t.addEventListener('input', upd);
+      $('#copiar', form).addEventListener('click', () => t.value ? copyText(t) : toast('Nada a copiar neste filtro.'));
+      $('#enviar', form)?.addEventListener('click', () => { try { AndroidBridge.compartilhar(t.value); } catch (e) { toast('Não foi possível abrir o compartilhamento.'); } });
+      gera();
+    }
+  });
+}
+/* ===== Vínculo e colegas ===== */
+const CORES = ['Verde-petróleo','Azul','Âmbar','Rosa','Roxo','Verde','Celeste','Cinza'];
+function formVinculo(v) {
+  const used = S.vinculos.map(x => x.cor), cor = v ? v.cor : [0,1,2,3,4,5,6,7].find(i => !used.includes(i)) ?? 0;
+  openSheet({
+    title: v ? 'Editar vínculo' : 'Novo vínculo', submit: 'Salvar vínculo',
+    body: field('Nome do local', 'nome', inp('nome', v?.nome || '', 'type="text" placeholder="Ex.: Hospital Municipal"'))
+      + `<div class="two">${field('Sigla', 'sigla', inp('sigla', v?.sigla || '', 'type="text" maxlength="8" placeholder="HM"'), 'Aparece no calendário.')}${field('Contrato', 'tipo', select('tipo', ['CLT','Estatutário','PJ','Cooperativa','Autônomo','Temporário','Outro'].map(x => [x, x]), v?.tipo || 'CLT'))}</div>`
+      + seg('Cor', 'cor', CORES.map((n, i) => [String(i), `<span class="dot v${i}"></span>`, n]), String(cor), 'swatches')
+      + `<fieldset class="box"><legend class="legend">Valor usual do repasse (opcional)</legend><span class="hint">Só serve para preencher o valor quando você registrar um repasse.</span><div class="three">${['SD','SN','M','T','P24'].map(k => moneyField(TURNOS[k].nome, 'val' + k, v?.valores[k])).join('')}</div></fieldset>`
+      + field('Plantão diurno começa às', 'inicio', inp('inicio', v?.inicio || '07:00', 'type="time"')),
+    onSubmit(form) {
+      const f = form.elements, nome = f.nome.value.trim(); if (!nome) return 'Dê um nome ao local.';
+      const valores = {OU: v?.valores.OU || 0};
+      for (const k of ['SD','SN','M','T','P24']) valores[k] = parseMoney(f['val' + k].value);
+      if (Object.values(valores).some(Number.isNaN)) return 'Há um valor inválido. Use o formato 350,00.';
+      const o = {nome, sigla: f.sigla.value.trim() || nome.split(/\s+/).map(w => w[0]).join('').slice(0, 4).toUpperCase(), cor: +f.cor.value, tipo: f.tipo.value, valores,
+        inicio: isTime(f.inicio.value) ? f.inicio.value : '07:00'};
+      if (v) Object.assign(vinc(v.id) || {}, o); else S.vinculos.push({id: uid(), ...o});
+      commit('Vínculo salvo');
+    }
+  });
+}
+function excluirVinculo(v) {
+  const n = S.plantoes.filter(p => p.v === v.id).length;
+  openSheet({
+    title: `Excluir ${v.nome}?`, submit: 'Excluir vínculo', cls: 'btn-danger solid',
+    body: `<p>O local sai da sua lista.</p>${n ? `<label class="check"><input type="checkbox" name="junto" id="f-junto">Excluir também os ${n} plantões e seus repasses</label><p class="hint">Sem marcar, os plantões ficam como "Avulso".</p>` : ''}`,
+    onSubmit(form) {
+      if (form.elements.junto?.checked) S.plantoes.filter(p => p.v === v.id).forEach(p => removeShift(p.id));
+      else S.plantoes.forEach(p => { if (p.v === v.id) p.v = ''; });
+      S.vinculos = S.vinculos.filter(x => x.id !== v.id);
+      Object.keys(S.recebidos).forEach(k => { if (k.startsWith(v.id + '|')) delete S.recebidos[k]; });
+      if (UI.filtro === v.id) UI.filtro = '';
+      reindex(); commit('Vínculo excluído');
+    }
+  });
+}
+function formPessoa(p) {
+  const livre = p && !S.acertos.some(a => a.pessoa === p.id);
+  openSheet({
+    title: p ? 'Editar colega' : 'Novo colega', submit: 'Salvar',
+    body: field('Nome', 'nome', inp('nome', p?.nome || '')) + field('WhatsApp (opcional)', 'tel', inp('tel', p?.tel || '', 'type="tel"'))
+      + (p && !livre ? '<p class="hint">Para excluir este colega, exclua antes os repasses e trocas dele.</p>' : ''),
+    extra: livre ? '<button type="button" class="btn btn-ghost btn-danger" id="del-pessoa">Excluir</button>' : '',
+    mount(form) { $('#del-pessoa', dlg)?.addEventListener('click', () => { S.pessoas = S.pessoas.filter(x => x.id !== p.id); closeSheet(); commit('Colega excluído'); }); },
+    onSubmit(form) {
+      const nome = form.elements.nome.value.trim(), tel = form.elements.tel.value.trim(); if (!nome) return 'Informe o nome.';
+      if (S.pessoas.some(x => x.id !== p?.id && x.nome.toLocaleLowerCase('pt-BR') === nome.toLocaleLowerCase('pt-BR'))) return 'Já existe um colega com esse nome.';
+      if (p) Object.assign(S.pessoas.find(x => x.id === p.id) || {}, {nome, tel}); else S.pessoas.push({id: uid(), nome, tel});
+      commit('Colega salvo');
+    }
+  });
+}
+
+/* ===== Exclusões ===== */
+function removeShift(id) {
+  S.plantoes = S.plantoes.filter(p => p.id !== id);
+  S.acertos = S.acertos.filter(a => {
+    if (a.tipo === 'repasse') return a.plantao !== id;
+    a.meus = a.meus.filter(i => i !== id);
+    a.facos = a.facos.filter(i => i !== id);
+    return a.meus.length || a.facos.length;
+  });
+}
+function excluirPlantao(p) {
+  const linked = S.acertos.some(a => idsDoAcerto(a).includes(p.id));
+  confirmSheet('Excluir plantão?', `${shiftText(p.id)}.${linked ? ' O repasse ou troca ligado a ele também será ajustado ou excluído, com os pagamentos registrados.' : ''}`, 'Excluir', () => { removeShift(p.id); reindex(); commit('Plantão excluído'); });
+}
+/* Desfazer troca ou repasse: tira o registro, devolve à agenda o que foi passado e tira o que seria feito no lugar. */
+function desfazerAcerto(a) {
+  const rep = a.tipo === 'repasse', nome = pessoa(a.pessoa).nome, nomeTipo = rep ? 'repasse' : 'troca';
+  const voltam = (rep ? (a.dir === 'passei' ? [a.plantao] : []) : a.meus).filter(i => plantao(i));
+  const saem = S.plantoes.filter(p => p.origem === a.id).map(p => p.id);
+  const ligados = S.acertos.filter(x => x.id !== a.id && idsDoAcerto(x).some(i => saem.includes(i))).length;
+  const pago = divida(a).pago;
+  const lista = ids => `<ul class="lista-plantoes">${ids.map(i => `<li>${esc(shiftText(i))}</li>`).join('')}</ul>`;
+  openSheet({
+    title: `Desfazer ${nomeTipo}?`, submit: `Desfazer ${nomeTipo}`, cls: 'btn-danger solid',
+    body: `<p>${rep ? (a.dir === 'passei' ? 'Repasse para' : 'Repasse de') : 'Troca com'} <b>${esc(nome)}</b> volta ao que era antes de ser registrado.</p>`
+      + (voltam.length ? `<p><b>Voltam para a sua agenda:</b></p>${lista(voltam)}` : '')
+      + (saem.length ? `<p><b>Saem da agenda:</b></p>${lista(saem)}` : '')
+      + (!voltam.length && !saem.length ? '<p class="muted">Só o registro será removido; nenhum plantão muda de lugar.</p>' : '')
+      + (pago ? `<p class="alert bad">${money(pago)} em pagamentos anotados neste registro também serão apagados.</p>` : '')
+      + (ligados ? `<p class="alert bad">${ligados} outro(s) registro(s) ligado(s) a esses plantões serão ajustados ou excluídos.</p>` : '')
+      + '<p class="hint">Logo depois aparece o botão para refazer no topo da tela, por 4 segundos.</p>',
+    onSubmit() {
+      const antes = JSON.stringify(S), datas = voltam.map(i => plantao(i).data);
+      S.acertos = S.acertos.filter(x => x.id !== a.id);
+      saem.forEach(removeShift);
+      reindex(); commit();
+      oferecerDesfazer(antes, `${rep ? 'Repasse' : 'Troca'} com ${nome} desfeit${rep ? 'o' : 'a'}${voltam.length ? ': seus plantões voltaram para a agenda' : ''}${conflictNote(datas)}.`, `Refazer ${nomeTipo}`, `${rep ? 'Repasse refeito' : 'Troca refeita'}`);
+      scrollTo(0, 0);
+    }
+  });
+}
+/* Faixa no topo com um botão que volta ao estado de antes. */
+function oferecerDesfazer(antes, texto, btn, ok) { UI.desfazer = {antes, texto, btn, ok}; render(); }
+
+function apagarMes() {
+  const mes = UI.mes, filtro = UI.filtro;
+  const list = S.plantoes.filter(p => monthOf(p.data) === mes && (!filtro || (filtro === 'avulso' ? !vinc(p.v) : p.v === filtro)));
+  if (!list.length) return toast('Não há plantões para apagar neste mês.');
+  const ids = new Set(list.map(p => p.id));
+  const ligados = S.acertos.filter(a => idsDoAcerto(a).some(i => ids.has(i)));
+  const local = filtro ? ` do vínculo ${sigla(vincById(filtro))}` : '';
+  openSheet({
+    title: `Apagar ${monthName(mes)}`, submit: `Apagar ${list.length} plantão(ões)`, cls: 'btn-danger solid',
+    body: `<p>Serão apagados <b>${list.length} plantão(ões)</b>${esc(local)} de ${monthName(mes)}.${filtro ? ' Para apagar o mês inteiro, escolha o filtro "Todos".' : ''}</p>`
+      + (ligados.length ? `<p class="alert bad">${ligados.length} repasse(s) ou troca(s) ligados a eles serão excluídos ou voltam a ficar pendentes, junto com os pagamentos anotados nos excluídos.</p>` : '')
+      + '<p class="hint">Logo depois aparece o botão Desfazer no topo da tela, por 4 segundos.</p>',
+    onSubmit() {
+      const antes = JSON.stringify(S);
+      ids.forEach(removeShift); reindex();
+      commit();
+      UI.desfazer = {antes, texto: `${ids.size} plantão(ões) de ${monthName(mes)} apagados.`};
+      render(); scrollTo(0, 0);
+    }
+  });
+}
+function desfazerExclusao() {
+  if (!UI.desfazer) return;
+  const ok = UI.desfazer.ok || 'Plantões restaurados';
+  S = normalize(JSON.parse(UI.desfazer.antes)); reindex(); commit(ok);
+}
+
+/* ===== Texto da escala e backup ===== */
+function copiarEscala() {
+  const l = S.plantoes.filter(p => monthOf(p.data) === UI.mes && !cedido(p) && (!UI.filtro || (UI.filtro === 'avulso' ? !vinc(p.v) : p.v === UI.filtro))).sort(byTime);
+  const text = [`Minha escala de ${monthName(UI.mes)}`, ...l.map(p => `${fmtDow(p.data)}: ${codOf(p)} ${sigla(vOf(p))}, ${p.ini} às ${p.fim}`)].join('\n');
+  openSheet({
+    title: 'Escala em texto',
+    body: l.length ? `${field('Para enviar a quem quiser', 'txt', `<textarea id="f-txt" name="txt" rows="12" readonly>${esc(text)}</textarea>`)}<button type="button" class="btn btn-primary" id="copiar">Copiar escala</button>` : '<p>Não há plantões neste mês.</p>',
+    mount(form) { $('#copiar', form)?.addEventListener('click', () => copyText(form.elements.txt)); }
+  });
+}
+const BK_KEY = 'plantao-em-dia:ultimo-backup';
+const dadosBackup = () => JSON.stringify({app: 'plantao-em-dia', versao: 1, ...S}, null, 1);
+function marcarBackup() { try { localStorage.setItem(BK_KEY, today()); } catch (e) { /* sem armazenamento */ } }
+function backup() {
+  let ultimo = '';
+  try { ultimo = localStorage.getItem(BK_KEY) || ''; } catch (e) { /* sem armazenamento */ }
+  openSheet({
+    title: 'Backup',
+    body: (`<p>Guarda vínculos, plantões, repasses, trocas e colegas em um arquivo.</p><p class="hint">${isDate(ultimo) ? `Último backup feito neste aparelho: ${fmtDM(ultimo)}/${ultimo.slice(0, 4)}.` : 'Nenhum backup feito neste aparelho ainda.'}</p>
+           <button type="button" class="btn btn-primary" data-act="exportar">${icon('down')}Baixar arquivo de backup</button>
+           <button type="button" class="btn" data-act="backup-texto">Copiar backup como texto</button>`)
+      + '<button type="button" class="btn" data-act="importar">Restaurar um backup</button>'
+  });
+}
+function backupTexto(aviso = 'Guarde este texto em um lugar seguro.') {
+  openSheet({
+    title: 'Backup em texto',
+    body: `<p>${esc(aviso)}</p>${field('Backup', 'txt', `<textarea id="f-txt" name="txt" rows="10" readonly>${esc(dadosBackup())}</textarea>`)}<button type="button" class="btn btn-primary" id="copiar">Copiar</button>`,
+    mount(form) { $('#copiar', form).addEventListener('click', () => { marcarBackup(); copyText(form.elements.txt); }); }
+  });
+}
+async function exportar() {
+  const data = dadosBackup(), filename = `plantoes-backup-${today()}.json`;
+  if (window.AndroidBridge?.saveBackup) {   /* app Android: grava em Downloads */
+    let ok = false;
+    try { ok = !!AndroidBridge.saveBackup(filename, data); } catch (e) { /* cai no texto */ }
+    if (ok) { marcarBackup(); toast('Backup salvo na pasta Downloads'); return; }
+    return backupTexto('Não foi possível salvar o arquivo. Copie o texto e guarde.');
+  }
+  if (window.claude?.use) {
+    const dl = await claude.use('downloads');
+    if (dl) {
+      try { await dl.save({filename, data}); marcarBackup(); toast('Backup salvo'); return; }
+      catch (e) { if (e.code === 'declined') return; }
+    }
+  } else {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], {type: 'application/json'})); a.download = filename;
+    document.body.append(a); a.click(); a.remove(); marcarBackup(); toast('Backup baixado'); return;
+  }
+  backupTexto('Não foi possível baixar o arquivo aqui. Copie o texto e guarde.');
+}
+function importar() {
+  openSheet({
+    title: 'Restaurar backup', submit: 'Substituir meus dados', cls: 'btn-danger solid',
+    body: field('Arquivo do backup (.json)', 'arq', '<input id="f-arq" name="arq" type="file" accept=".json,application/json">')
+      + field('Ou cole o texto aqui', 'txt', '<textarea id="f-txt" name="txt" rows="5"></textarea>')
+      + '<p class="hint">Tudo o que está no app será trocado pelo conteúdo do backup.</p>',
+    mount(form) { form.elements.arq.addEventListener('change', () => { const f = form.elements.arq.files[0]; if (f) f.text().then(t => form.elements.txt.value = t); }); },
+    onSubmit(form) {
+      let raw;
+      try { raw = JSON.parse(form.elements.txt.value); } catch (e) { return 'Não consegui ler esse backup. Escolha o arquivo .json gerado pelo app.'; }
+      if (raw?.app !== 'plantao-em-dia') return 'Esse arquivo não é um backup da Escala.';
+      S = normalize(raw); reindex(); commit('Backup restaurado');
+    }
+  });
+}
+
+/* ===== Dias bloqueados ===== */
+function formBloqueio(b, dia) {
+  const d0 = b?.ini || dia || UI.dia;
+  openSheet({
+    title: b ? 'Editar bloqueio' : 'Bloquear dias', submit: b ? 'Salvar' : 'Bloquear',
+    body: field('Motivo', 'titulo', inp('titulo', b?.titulo || '', 'type="text" maxlength="60" placeholder="Casamento, viagem, prova, folga combinada"'))
+      + `<div class="two">${field('De', 'ini', inp('ini', d0, 'type="date"'))}${field('Até', 'fim', inp('fim', b?.fim || d0, 'type="date"'))}</div>`
+      + '<p class="hint">Nesses dias o app não deixa lançar plantão novo. Os plantões que já estão na agenda continuam lá.</p>',
+    mount(form) { form.elements.ini.addEventListener('change', () => { if (form.elements.fim.value < form.elements.ini.value) form.elements.fim.value = form.elements.ini.value; }); },
+    onSubmit(form) {
+      const titulo = form.elements.titulo.value.trim(), ini = form.elements.ini.value, fim = form.elements.fim.value;
+      if (!titulo) return 'Diga o motivo do bloqueio.';
+      if (!isDate(ini) || !isDate(fim)) return 'Informe as duas datas.';
+      if (fim < ini) return 'A data final não pode ser antes da inicial.';
+      if (diffDays(ini, fim) > 366) return 'O bloqueio pode ter no máximo 1 ano.';
+      if (b) Object.assign(byId(S.bloqueios, b.id) || {}, {ini, fim, titulo}); else S.bloqueios.push({id: uid(), ini, fim, titulo});
+      const ja = S.plantoes.filter(p => !cedido(p) && p.data >= ini && p.data <= fim).length;
+      UI.dia = ini; UI.mes = monthOf(ini); reindex();
+      commit((b ? 'Bloqueio salvo' : 'Dias bloqueados') + (ja ? `. Atenção: já há ${nPlantoes(ja)} nesse período.` : ''));
+    }
+  });
+}
+
+/* ===== Lembretes ===== */
+function formLembrete(r) {
+  const un = r && r.min % 1440 === 0 ? 'd' : r && r.min % 60 === 0 ? 'h' : 'm', qtd = !r ? 1 : un === 'd' ? r.min / 1440 : un === 'h' ? r.min / 60 : r.min;
+  openSheet({
+    title: r ? 'Editar lembrete' : 'Novo lembrete', submit: 'Salvar lembrete',
+    body: seg('Quando avisar', 'tipo', [['antes', 'Antes do plantão'], ['vespera', 'Na véspera']], r?.tipo || 'antes')
+      + `<div class="two" id="g-antes">${field('Quanto tempo antes', 'qtd', inp('qtd', qtd || 1, 'type="number" min="1" max="999" inputmode="numeric"'))}${field('Unidade', 'un', `<select id="f-un" name="un"><option value="m" ${un === 'm' ? 'selected' : ''}>minutos</option><option value="h" ${un === 'h' ? 'selected' : ''}>horas</option><option value="d" ${un === 'd' ? 'selected' : ''}>dias</option></select>`)}</div>`
+      + `<div id="g-vespera">${field('Horário do aviso (no dia anterior)', 'hora', inp('hora', r?.hora || '20:00', 'type="time"'))}</div>`
+      + field('Para quais locais', 'v', `<select id="f-v" name="v"><option value="">Todos os locais</option>${S.vinculos.map(x => `<option value="${x.id}" ${r?.v === x.id ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select>`)
+      + field('Título do aviso (opcional)', 'titulo', inp('titulo', r?.titulo || '', 'type="text" maxlength="80" placeholder="Plantão em {quando}"'))
+      + field('Mensagem (opcional)', 'msg', inp('msg', r?.msg || '', 'type="text" maxlength="200" placeholder="{turno} em {local}, das {hora} às {fim}."'))
+      + '<p class="hint">Nos textos você pode usar: {turno} {cod} {local} {sigla} {hora} {fim} {data} {faixa} {dur} {quando}. Deixe em branco para usar o texto padrão.</p>',
+    mount(form) {
+      const troca = () => { const v = form.elements.tipo.value === 'vespera'; $('#g-antes', form).hidden = v; $('#g-vespera', form).hidden = !v; };
+      form.addEventListener('change', e => { if (e.target.name === 'tipo') troca(); });
+      troca();
+    },
+    onSubmit(form) {
+      const tipo = form.elements.tipo.value, hora = form.elements.hora.value;
+      let min = 60;
+      if (tipo === 'antes') {
+        const q = Math.round(Number(form.elements.qtd.value));
+        if (!(q >= 1)) return 'Informe quanto tempo antes.';
+        min = q * ({m: 1, h: 60, d: 1440}[form.elements.un.value] || 1);
+        if (min > 20160) return 'O aviso pode ser até 14 dias antes.';
+      } else if (!isTime(hora)) return 'Informe o horário do aviso.';
+      if (!r && S.lembretes.regras.length >= 12) return 'Limite de 12 lembretes.';
+      const dados = {tipo, min, hora: isTime(hora) ? hora : '20:00', v: form.elements.v.value, titulo: form.elements.titulo.value.trim(), msg: form.elements.msg.value.trim()};
+      if (r) Object.assign(byId(S.lembretes.regras, r.id) || {}, dados); else S.lembretes.regras.push({id: uid(), ...dados});
+      commit('Lembrete salvo' + (S.lembretes.on ? '' : '. Ligue os lembretes para ativar.'));
+    }
+  });
+}
+function ligarLembretes() {
+  const L = S.lembretes;
+  if (!L.on) {
+    if (!L.regras.length) L.regras.push({id: uid(), tipo: 'antes', min: 60, hora: '20:00', v: '', titulo: '', msg: ''});
+    L.on = true;
+    try { window.AndroidBridge?.pedirNotificacoes?.(); } catch (e) { /* segue */ }
+    commit(window.AndroidBridge ? 'Lembretes ligados' : 'Lembretes ligados. Eles tocam no aplicativo Android.');
+  } else { L.on = false; commit('Lembretes desligados'); }
+}
+
+/* ===== Menu e ações ===== */
+function menuNovo() {
+  const op = [['novo-plantao','cal','Plantão','Um ou vários dias'], ['escala','repeat','Gerar escala','Marcar os dias no calendário'], ['novo-passei','out','Passei um plantão','Repasse para um colega'], ['novo-peguei','in','Peguei um plantão','Vou fazer o de um colega'], ['nova-troca','swap','Troca','Um pelo outro'], ['novo-bloqueio','lock','Bloquear dias','Evento, viagem ou folga combinada'], ['novo-vinculo','case','Vínculo','Novo local de trabalho']];
+  openSheet({title: 'Adicionar', body: `<div class="menu">${op.map(([a, i, t, d]) => `<button type="button" data-act="${a}"><span class="avatar">${icon(i)}</span><span><b>${t}</b><span class="small muted">${d}</span></span></button>`).join('')}</div>`});
+}
+const byId = (list, id) => list.find(x => x.id === id);
+const ACTIONS = {
+  novo: menuNovo,
+  'novo-plantao': d => formPlantao(null, d.dia || (route() === 'agenda' ? UI.dia : today())),
+  'editar-plantao': d => plantao(d.id) && formPlantao(plantao(d.id)),
+  'excluir-plantao': d => plantao(d.id) && excluirPlantao(plantao(d.id)),
+  escala: d => formEscala(d.id),
+  passar: d => formRepasse({dir: 'passei', plantaoId: d.id}),
+  trocar: d => formTroca({plantaoId: d.id}),
+  'novo-passei': () => formRepasse({dir: 'passei'}),
+  'novo-peguei': () => formRepasse({dir: 'peguei'}),
+  'nova-troca': () => formTroca(),
+  'editar-acerto': d => { const a = byId(S.acertos, d.id); if (a) a.tipo === 'repasse' ? formRepasse({a}) : formTroca({a}); },
+  'desfazer-acerto': d => { const a = byId(S.acertos, d.id); if (a) desfazerAcerto(a); },
+  devolucao: d => { const a = byId(S.acertos, d.id); if (a) formTroca({a}); },
+  baixa: d => confirmSheet('Dar baixa no plantão', 'A devolução deixa de aparecer como pendente, sem lançar data na agenda.', 'Dar baixa', () => { const a = byId(S.acertos, d.id); if (a) a.baixa = true; commit('Baixa registrada'); }, false),
+  pagar: d => { const a = byId(S.acertos, d.id); if (a && divida(a).aberto) formPagar(a); },
+  'desfazer-pag': d => confirmSheet('Desfazer pagamento', 'O último pagamento anotado volta a ficar em aberto.', 'Desfazer', () => { byId(S.acertos, d.id)?.pags.pop(); commit('Pagamento desfeito'); }),
+  compensar: d => compensar(d.id), quitar: d => quitar(d.id), cobrar: d => cobrar(d.id),
+  compartilhar: d => compartilhar(d.id),
+  'compartilhar-acerto': d => { const a = byId(S.acertos, d.id); if (a) compartilhar(a.pessoa, a); },
+  'novo-bloqueio': d => formBloqueio(null, d.dia),
+  'editar-bloqueio': d => byId(S.bloqueios, d.id) && formBloqueio(byId(S.bloqueios, d.id)),
+  'excluir-bloqueio': d => { const b = byId(S.bloqueios, d.id); if (b) confirmSheet('Remover bloqueio', `${b.titulo} (${periodoBloqueio(b)}) deixa de bloquear os dias.`, 'Remover', () => { S.bloqueios = S.bloqueios.filter(x => x.id !== b.id); commit('Bloqueio removido'); }, false); },
+  'lembretes-ativar': ligarLembretes,
+  'novo-lembrete': () => formLembrete(),
+  'editar-lembrete': d => byId(S.lembretes.regras, d.id) && formLembrete(byId(S.lembretes.regras, d.id)),
+  'excluir-lembrete': d => { const r = byId(S.lembretes.regras, d.id); if (r) confirmSheet('Excluir lembrete', `O aviso "${quandoRegra(r)}" será apagado.`, 'Excluir', () => { S.lembretes.regras = S.lembretes.regras.filter(x => x.id !== r.id); commit('Lembrete excluído'); }); },
+  'pedir-notif': () => { try { AndroidBridge.abrirConfigNotificacoes?.() || AndroidBridge.pedirNotificacoes?.(); } catch (e) { /* segue */ } },
+  'testar-notif': () => { try { AndroidBridge.testarNotificacao('Escala', 'Os lembretes estão funcionando.'); toast('Aviso de teste enviado'); } catch (e) { toast('Não foi possível enviar o teste.'); } },
+  'novo-vinculo': () => formVinculo(),
+  'editar-vinculo': d => vinc(d.id) && formVinculo(vinc(d.id)),
+  'excluir-vinculo': d => vinc(d.id) && excluirVinculo(vinc(d.id)),
+  'nova-pessoa': () => formPessoa(),
+  'editar-pessoa': d => byId(S.pessoas, d.id) && formPessoa(byId(S.pessoas, d.id)),
+  'copiar-escala': copiarEscala, exportar, importar, backup, 'backup-texto': () => backupTexto(),
+  'apagar-mes': apagarMes, 'desfazer-exclusao': desfazerExclusao,
+  'apagar-tudo': () => confirmSheet('Apagar tudo?', 'Vínculos, plantões, repasses e recebimentos serão apagados. Baixe um backup antes se quiser guardar.', 'Apagar tudo', () => { S = emptyState(); reindex(); commit('Dados apagados'); }),
+  dia: d => { UI.dia = d.dia; UI.mes = monthOf(d.dia); render(); $(`.cal [data-dia="${d.dia}"]`)?.focus({preventScroll: true}); if (innerWidth < 1080) $('#painel-dia')?.scrollIntoView({block: 'nearest', behavior: 'smooth'}); },
+  'ver-dia': d => { UI.dia = d.dia; UI.mes = monthOf(d.dia); location.hash = 'agenda'; },
+  mes: d => { UI.mes = addMonths(UI.mes, +d.n); UI.dia = UI.mes === monthOf(today()) ? today() : UI.mes + '-01'; render(); $(`[data-act="mes"][data-n="${d.n}"]`)?.focus({preventScroll: true}); },
+  hoje: () => { UI.dia = today(); UI.mes = monthOf(UI.dia); render(); },
+  filtro: d => { UI.filtro = d.id; render(); },
+  aba: d => { UI.aba = d.id; render(); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (Store.mode === 'loading') return toast('Aguarde, seus dados estão carregando.');
+  const act = b.dataset.act, d = {...b.dataset};
+  const run = () => { if (act !== 'novo' && dlg.open) closeSheet(); ACTIONS[act]?.(d); };
+  run();
+});
+addEventListener('hashchange', () => { closeSheet(); render(); scrollTo(0, 0); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !dlg.open && Store.mode !== 'loading') render(); });
+initStore();
+
+</script>
+</body></html>

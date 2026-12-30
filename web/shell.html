@@ -1,0 +1,35 @@
+<title>Escala</title>
+<meta name="claude:search" content="Agenda de plantões com vários locais de trabalho: calendário do mês colorido por local, trocas e repasses entre colegas, valores a receber, dias bloqueados e lembretes. Tem barra lateral no computador e barra inferior no celular, com tema claro e escuro e um céu azul de dia ou noite marcando o turno.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/*__CSS__*/
+</style>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span><span>Escala</span></a>
+    <nav id="sidenav" aria-label="Principal"></nav>
+    <button class="btn btn-sun btn-block" data-act="novo">Adicionar</button>
+    <button class="btn btn-block btn-side fixo" data-act="backup">Backup</button>
+    <p class="sync" data-sync></p>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span><span>Escala</span></a>
+      <p class="sync" data-sync></p></div>
+      <button class="btn btn-sm fixo" data-act="backup">Backup</button>
+    </header>
+    <div class="wrap">
+      <div id="banner"></div>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Principal"></nav>
+<button class="fab" data-act="novo" aria-label="Adicionar"></button>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<dialog id="alerta" role="alertdialog" aria-labelledby="alerta-t" aria-describedby="alerta-m"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/*__JS__*/
+</script>
